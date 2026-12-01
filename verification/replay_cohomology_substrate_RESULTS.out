@@ -1,0 +1,53 @@
+========================================================================
+REPLAY 1 -- H^2(V4;F2) CLASSIFICATION, ALL-M C_WC, & SUBSTRATE BRIDGE
+========================================================================
+
+------------------------------------------------------------------------
+Section 1. Complete classification of H^2(V4;F2) central extensions
+------------------------------------------------------------------------
+[PASS] all 4 standard cochains (x^2, y^2, x*y, c_WC = y*x) are 2-cocycles
+[PASS] dim B^2(V4;F2) = 2 (unnormalized, |B^2|=4) and |B^2_norm| = 2
+[PASS] sq_c(g) and comm_c(g,h) vanish on all 16 1-cochain coboundaries (4 distinct B^2)
+[PASS] exhaustive bar Z^2 count: |Z^2| = 32 (dim Z^2 = 5, dim H^2 = 5 - 2 = 3)
+[PASS] polarization sq_c(gh) = sq_c(g) + sq_c(h) + comm_c(g,h) holds on all 32 cocycles
+
+  (a,b,c) in <x^2, xy, y^2> | res_sig (P,s,sP) | comm(P,s) | group    | ord-4
+  --------------------------+------------------+-----------+----------+------
+        (0, 0, 0)           |    (0, 0, 0)     |     0     | C2^3     |  0
+        (0, 0, 1)           |    (0, 1, 1)     |     0     | C4 x C2  |  4
+        (0, 1, 0)           |    (0, 0, 1)     |     1     | D8       |  2
+        (0, 1, 1)           |    (0, 1, 0)     |     1     | D8       |  2
+        (1, 0, 0)           |    (1, 0, 1)     |     0     | C4 x C2  |  4
+        (1, 0, 1)           |    (1, 1, 0)     |     0     | C4 x C2  |  4
+        (1, 1, 0)           |    (1, 0, 0)     |     1     | D8       |  2
+        (1, 1, 1)           |    (1, 1, 1)     |     1     | Q8       |  6
+
+[PASS] restriction signature H^2(V4;F2) -> F2^3 is a bijection (8 distinct triples)
+[PASS] 8 classes split into 1 C2^3 + 3 (C4 x C2) [abelian] + 3 D8 + 1 Q8 [non-abelian]
+[PASS] c_WC = y*x and x*y differ by exact coboundary delta^1(1_{sP})
+[PASS] c_WC classifies D8 with res_sig = (0,0,1), while beta(chi) = x^2+y^2 has (1,1,0)
+[PASS] [c_WC] lies strictly outside im(beta) = <x^2, y^2> (no abelian representative)
+
+------------------------------------------------------------------------
+Section 2. Pointwise connecting identity delta_m(d_m) == c_WC, m = 1..8
+------------------------------------------------------------------------
+[PASS] lifted coboundary of d_m equals 2^m * y(g)*x(h) pointwise on all 16 pairs (m=1..8)
+[PASS] lifted coboundary of e_m equals 0 pointwise on all 16 pairs (m=1..8)
+[PASS] closed-form twisted H^1 decomposition ce*e_m + cd*d_m + delta^0(c) holds on all Z^1 (m=1..5)
+[PASS] exponent-2 relations 2*e_m = delta^0(p-1) and 2*d_m = 0 mod 2p hold (m=1..5)
+[PASS] uniqueness of (ce, cd, c mod p) on {0,1}^2 x Z/p gives 4p distinct cocycles (m=1..5)
+
+------------------------------------------------------------------------
+Section 3. Combinatorial projector lattice, Walsh reflection, and D8 lift
+------------------------------------------------------------------------
+[PASS] projector product = meet_k, inclusion-exclusion = join_k on D4
+[PASS] I_2 - P_u = sigma(u) and X_1 P_u X_1 = P(u) on D4
+[PASS] Walsh dualization maps {UNK,CON} -> {+-I_2} and {FAL,TRU} -> {+-Z_1}
+[PASS] rho_WC(g) * rho_WC(h) = (-1)^{c_WC(g,h)} rho_WC(gh) across all 16 pairs
+[PASS] 1-pair MUOFI basis Gamma_g = H_2u * rho_WC(g): <Gamma_g, Gamma_h>_F = 4*delta_{gh}, entries +-1
+[PASS] exact reconstruction sum_g <Gamma_g, M>_F Gamma_g = 4*M on all 81 ternary 2x2 matrices
+[PASS] chi_sigma-corrected Walsh equivariance R_{g.u} = (-1)^{y(g)} A R_u A^T on V4 x D4 & D8
+
+========================================================================
+VERDICT: ALL PASS
+========================================================================

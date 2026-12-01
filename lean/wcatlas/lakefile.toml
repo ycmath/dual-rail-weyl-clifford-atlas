@@ -1,0 +1,5 @@
+name = "WCAtlas"
+defaultTargets = ["WCAtlas"]
+
+[[lean_lib]]
+name = "WCAtlas"

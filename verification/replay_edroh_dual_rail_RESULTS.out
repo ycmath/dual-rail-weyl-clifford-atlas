@@ -1,0 +1,27 @@
+========================================================================
+REPLAY 3 -- EPISTEMIC DUAL-RAIL OPERATOR HOLOGRAPHY (EDROH)
+========================================================================
+
+------------------------------------------------------------------------
+Section 1. Scalar EDROH dual-rail geometry and CON collision laws
+------------------------------------------------------------------------
+[PASS] exact roundtrip decode(encode(s,p)) = (2s, 2p) on [-15,15]^2
+[PASS] monotone rail swap P(w+,w-) = (w-,w+) negates operator rail with 0 multiplications
+[PASS] physical dual-rail nonnegativity (w+ >= 0, w- >= 0) holds whenever |p| <= s
+[PASS] CON defect Delta(a,b) > 0 iff strictly opposite signs across all 961 pairs
+[PASS] silent cancellation a + (-a) = 0 caught with Delta(a,-a) = 2|a| >= 2
+[PASS] admitRule floor f>0 separates 0_R=(f,f) from UNK=(0,0) with floorDefect2=0
+[PASS] multi-write defect == 2*min(M_+, M_-) & idempotent-floor monoid across all 3,906 histories
+
+------------------------------------------------------------------------
+Section 2. Exact rational EDROH compilation (m=4, r=2, D=8, K=8 slots)
+------------------------------------------------------------------------
+[PASS] exact 0-bit intact readout on K=8 active slots (including 0_R) and 8 UNK slots
+[PASS] global rail swap P(W+, W-) = (W-, W+) negates all 8 operators while fixing S_k
+[PASS] exact 0-bit rational recovery of all K=8 operators after 25% column-strip erasure
+[PASS] colliding write -P_2 cancels P_2 to 0 on operator rail, caught locally by Delta_2 > 0
+[PASS] baseline-biased physical rails W^+-_phys >= 0 across all 64 entries under budget B
+
+========================================================================
+VERDICT: ALL PASS
+========================================================================
