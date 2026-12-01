@@ -2,6 +2,8 @@
 
 **Won Chul Yang** — public edition v1.0 (2026) *(AI-collaborative release)*
 
+DOI: [10.5281/zenodo.24722511](https://doi.org/10.5281/zenodo.24722511)
+
 Part of the [Dual-Rail Carrier Program](https://github.com/ycmath/dual-rail-carrier-program) — the series hub (map, citation DAG, DOIs, release standards). Companion #15, direct sequel to [#10 (`carry-qec-distinct-siblings`, DOI: `10.5281/zenodo.21869871`)](https://doi.org/10.5281/zenodo.21869871) and paired with dynamic sequel [#16 (`weyl-chart-boundary-identification`)](https://github.com/ycmath/weyl-chart-boundary-identification).
 
 Release #10 proved a scoped no-go separating the carrier's degree-one carry tower from CSS-code Bockstein towers, uncovered the transient sign-twisted connecting class **δ_m(d_m) = xy ∈ H²(V₄; 𝔽₂)** (Theorem 5.3), and explicitly deferred positive combinatorial/Pauli-Clifford substrate correspondences to future work (§9). This release establishes that positive substrate correspondence and its static operator-frame, erasure-coding, and dual-rail epistemic consequences in full:
