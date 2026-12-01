@@ -4,7 +4,7 @@
 
 DOI: [10.5281/zenodo.24722511](https://doi.org/10.5281/zenodo.24722511)
 
-Part of the [Dual-Rail Carrier Program](https://github.com/ycmath/dual-rail-carrier-program) — the series hub (map, citation DAG, DOIs, release standards). Companion #15, direct sequel to [#10 (`carry-qec-distinct-siblings`, DOI: `10.5281/zenodo.21869871`)](https://doi.org/10.5281/zenodo.21869871) and paired with dynamic sequel [#16 (`weyl-chart-boundary-identification`)](https://github.com/ycmath/weyl-chart-boundary-identification).
+Part of the [Dual-Rail Carrier Program](https://github.com/ycmath/dual-rail-carrier-program) — the series hub (map, citation DAG, DOIs, release standards). Companion #15, direct sequel to [#10 (`carry-qec-distinct-siblings`, DOI: `10.5281/zenodo.21869871`)](https://doi.org/10.5281/zenodo.21869871) and paired with dynamic sequel [#16 (`weyl-chart-boundary-identification`, DOI: `10.5281/zenodo.24722581`)](https://doi.org/10.5281/zenodo.24722581).
 
 Release #10 proved a scoped no-go separating the carrier's degree-one carry tower from CSS-code Bockstein towers, uncovered the transient sign-twisted connecting class **δ_m(d_m) = xy ∈ H²(V₄; 𝔽₂)** (Theorem 5.3), and explicitly deferred positive combinatorial/Pauli-Clifford substrate correspondences to future work (§9). This release establishes that positive substrate correspondence and its static operator-frame, erasure-coding, and dual-rail epistemic consequences in full:
 
@@ -52,7 +52,7 @@ Resolves the positive substrate correspondence deferred in Release #10 §9 via d
 ## Companion releases
 
 - *Native Phase-Polynomial Execution, Optimal Deep Boundary Identification, and the Single-Hadamard Mixing Dichotomy on the Flat Weyl Operator Chart*:
-  https://github.com/ycmath/weyl-chart-boundary-identification — dynamic execution & learning sequel (#16).
+  https://github.com/ycmath/weyl-chart-boundary-identification (DOI: 10.5281/zenodo.24722581) — dynamic execution & learning sequel (#16).
 - *The Dual-Rail Carry and the Bockstein Obstructions of CSS Codes Are Distinct Siblings: a Scoped No-Go*:
   https://github.com/ycmath/carry-qec-distinct-siblings (DOI: 10.5281/zenodo.21869871) — direct parent release (#10).
 - *The Carrier R-Flip: One Degree-One, 2-Primary Obstruction with Three Faces* (series capstone):

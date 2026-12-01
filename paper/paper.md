@@ -339,6 +339,6 @@ This release is an AI-collaborative sequel to [10] within Won Chul Yang's Dual-R
 
 [17] K. S. Brown, *Cohomology of Groups*, Grad. Texts in Math. 87, Springer, 1982. doi:10.1007/978-1-4684-9327-6
 
-[18] W. C. Yang, *Native Phase-Polynomial Execution, Optimal Deep Boundary Identification, and the Single-Hadamard Mixing Dichotomy on the Flat Weyl Operator Chart*, Dual-Rail Carrier Program Companion #16 (2026). GitHub: https://github.com/ycmath/weyl-chart-boundary-identification
+[18] W. C. Yang, *Native Phase-Polynomial Execution, Optimal Deep Boundary Identification, and the Single-Hadamard Mixing Dichotomy on the Flat Weyl Operator Chart*, Dual-Rail Carrier Program Companion #16 (2026). GitHub: https://github.com/ycmath/weyl-chart-boundary-identification, doi:10.5281/zenodo.24722581
 
 Series hub: https://github.com/ycmath/dual-rail-carrier-program
