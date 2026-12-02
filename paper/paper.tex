@@ -1,40 +1,52 @@
 % !TEX program = pdflatex
-% From the Twisted Carry Defect to the Weyl-Clifford Operator Atlas
-% Public edition v1.0 (2026).  ASCII-only source.
-\documentclass[11pt]{article}
-
-\usepackage{lmodern}
+% Companion Release 15. Public edition v1.0 (2026).
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1.05in]{geometry}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsthm}
-\usepackage{booktabs}
+\usepackage[a4paper,margin=1.05in,headheight=14pt]{geometry}
+% Reserve room for hanging punctuation and final-line depth inside the geometric frame.
+\addtolength{\oddsidemargin}{2.6pt}
+\addtolength{\evensidemargin}{2.6pt}
+\addtolength{\textwidth}{-5.2pt}
+\addtolength{\topmargin}{2pt}
+\addtolength{\textheight}{-10pt}
+\usepackage{mathtools,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final,expansion=alltext,protrusion=true]{microtype}
+\microtypesetup{nopatch=footnote}
+\linespread{1.06}
+\usepackage{booktabs,array,enumitem,caption}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.16}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,matrix,backgrounds,fit,decorations.pathreplacing}
+\usepackage{placeins,needspace}
+\AddToHook{env/theorem/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{5\baselineskip}}
 \usepackage{hyperref}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue,
-  citecolor=blue,
-  urlcolor=blue,
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,
+  urlcolor=blue!55!black,bookmarksnumbered=true,
   pdftitle={From the Twisted Carry Defect to the Weyl-Clifford Operator Atlas: Central-Extension Realization, F4 Graeco-Latin Interleaving, and Epistemic Dual-Rail Holography},
-  pdfauthor={Won Chul Yang}
-}
-\emergencystretch=2.5em
-
+  pdfauthor={Won Chul Yang},pdfsubject={Companion Release 15 of the Dual-Rail Carrier Program}}
+\urlstyle{same}
+\definecolor{atlasblue}{HTML}{234A72}
+\definecolor{atlasteal}{HTML}{166C68}
+\definecolor{atlasrust}{HTML}{985029}
+\definecolor{atlasink}{HTML}{303842}
+\setlist[enumerate]{label=(\roman*),font=\upshape,leftmargin=2.2em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\newenvironment{proofparts}{\begin{enumerate}[label=(\arabic*)]}{\end{enumerate}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-
+\newtheorem*{clarification}{Correction}
+\newtheorem*{fact}{Computational fact}
 \newcommand{\FF}{\mathbb{F}_2}
 \newcommand{\FFfour}{\mathbb{F}_4}
 \newcommand{\ZZ}{\mathbb{Z}}
@@ -49,1020 +61,1561 @@
 \newcommand{\resSig}{\operatorname{resSig}}
 \newcommand{\sq}{\operatorname{sq}}
 \newcommand{\comm}{\operatorname{comm}}
+\newcommand{\WC}{\mathrm{WC}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\iso}{\mathrm{iso}}
+\newcommand{\ddotb}[2]{\langle #1,#2\rangle_2}
+\newcommand{\Enc}{\mathcal{E}}
+\newcommand{\Dec}{\mathcal{D}}
+\newcommand{\one}{\mathbf{1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=4500
+\clubpenalty=4500
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.08}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 2pt}
 
-\title{From the Twisted Carry Defect to the Weyl--Clifford Operator Atlas:\\
-Central-Extension Realization, $\FFfour$ Graeco-Latin Interleaving,\\
-and Epistemic Dual-Rail Holography}
+\title{From the Twisted Carry Defect\\
+to the Weyl--Clifford Operator Atlas:\\[.35em]
+{\large Central-Extension Realization, $\FFfour$ Graeco-Latin Interleaving,}\\[-.12em]
+{\large and Epistemic Dual-Rail Holography}}
 \author{Won Chul Yang\\
-Independent researcher\\
-\texttt{wcy0969@gmail.com}}
-\date{Public edition v1.0 (2026). \emph{(AI-collaborative release.)}}
+\small Independent Researcher, Republic of Korea\\
+\small\texttt{wcy0969@gmail.com}}
+\date{\small Public edition v1.0 (2026)\\
+\small Companion Release 15 of the Dual-Rail Carrier Program\\
+\small Concept DOI \href{https://doi.org/10.5281/zenodo.24722511}{10.5281/zenodo.24722511}}
 
 \begin{document}
 \maketitle
-
 \begin{abstract}
-In a companion release of this series \cite{sibling}, we proved a scoped no-go
-theorem separating the dual-rail carrier's degree-one carry obstruction
-$\chi \in H^1(V_4;\FF)$ from the Bockstein towers of transversal diagonal gates in
-CSS quantum codes \cite{haruna}: the native tower $H^1(V_4;\ZZ/2^m)$ collapses above
-$m = 1$ despite a nonzero Bockstein $\beta(\chi) = x^2 + y^2$, while the
-sign-twisted tower $H^1(V_4;\ZZ/2^m_\chi) \cong C_2 \oplus C_2$ carries a
-reduction-persistent class $e_m$ whose connecting obstruction vanishes identically,
-$\delta_m(e_m) = 0$. That same computation uncovered a second, transient basis class
-$d_m = [(2^{m-1}, 0)]$ whose connecting obstruction is nonzero at every rung,
-$\delta_m(d_m) = xy \in H^2(V_4;\FF)$, and \S9 of \cite{sibling} explicitly deferred
-positive substrate correspondences between carrier clone data and Pauli/Clifford
-operator data to future work.
+The sign action of the Klein four-group on cyclic groups of order $2^m$
+gives two generators of degree-one cohomology with different lifting behavior.
+One lifts at every level. For the other, we identify the connecting cocycle
+$c_{\WC}(g,h)=y(g)x(h)$, in dual coordinates $x,y$, with the factor
+set of the real Weyl operators. The squaring signatures of the
+three cyclic subgroups distinguish all eight central extension classes
+and locate this dihedral extension outside the image of the ordinary
+Bockstein. On the dual-rail carrier, diagonal projectors realize the
+knowledge lattice, and their Walsh reflections transform under the
+projective Weyl action with an explicit sign character.
 
-This paper establishes that positive correspondence and develops the resulting
-operator-frame, erasure-coding, and dual-rail epistemic theory in full. First, we
-classify $H^2(V_4;\FF) \cong \FF^3$ completely by two coboundary-invariant functionals
---- the cyclic squaring signature and the commutator invariant --- proving universal
-polarization and cocycle completeness on $Z^2(V_4;\FF)$ and partitioning the eight
-central extensions of $V_4$ by $C_2$ into four abelian extensions spanning
-$\im(\beta) = \langle x^2, y^2\rangle$ (one $C_2^3$ and three $C_4 \times C_2$,
-containing $\beta(\chi) = x^2 + y^2$) and four non-abelian extensions outside
-$\im(\beta)$ (three dihedral $D_8$ and one quaternion $Q_8$). Symbolically for all
-$m \geq 1$, we prove closed-form completeness, exponent-$2$ structure, and coordinate
-uniqueness of $H^1(V_4;\ZZ/2^m_\chi) = \langle e_m, d_m\rangle \cong C_2 \oplus C_2$
-and show that the lifted twisted coboundary of $d_m$ divides cleanly by $2^m$ to equal
-the asymmetric bilinear cochain $c_{\mathrm{WC}}(g,h) = y(g)x(h)$ \textbf{pointwise on
-all sixteen pairs} of $V_4 \times V_4$. Second, on $\RR^2 = \Fix(P) \oplus \Flip(P)$
-\cite{paper1}, we construct an explicit projector-lattice dictionary $P_u \in
-\Mat_2(\ZZ)$, prove that every multiplicative meet-homomorphism
-$(\mathrm{D4}, \wedge_k) \to D_8$ is trivial whereas Walsh reflections $R_u = I_2 -
-2P_u$ satisfy exact \textbf{$\chi_\sigma$-corrected Walsh equivariance}
-$R_{g \cdot u} = (-1)^{y(g)}\rho_{\mathrm{WC}}(g)R_u\rho_{\mathrm{WC}}(g)^\top$ across
-$V_4 \times \mathrm{D4}$, and show that $\rho_{\mathrm{WC}}(x,y) = X_1^x Z_1^y : V_4
-\to D_8$ upgrades commuting symmetric $V_4^q$-operators (dimension $\leq 2^q$) to the
-twisted group algebra $\RR^{(-1)^{c_{\mathrm{WC},q}}}[V_4^q] \cong \Mat_{2^q}(\RR)$,
-yielding a \textbf{Mutually Unbiased Operator-Fiber Isometry (MUOFI)} on
-$\RR^{D \times D}$ ($D = 2^q r$) with $\kappa = 1$, zero crosstalk up to $100\%$
-Frobenius capacity ($4^q r^2 = D^2$), and optimal mutual-unbiasedness flatness $1/D^2$.
-Third, we prove for all $q \geq 1$ that arbitrary affine subspace erasures
-$E = t \oplus L \subseteq (\FF^q)^2$ ($|L| = 2^d$, $H = L^\perp$, $h = |H| = 2^{2q-d}$)
-cancel quadratic carrier chirps and block-diagonalize the $4^q \times 4^q$ surviving
-Gram matrix into decoupled $H$-cosets admitting \textbf{matrix-inversion-free $O(s)$
-scalar-corrected FWHT recovery} whenever $s < h$ slots per coset are active, construct
-for all $q \geq 2$ the $\FF$-linear Graeco-Latin interleaver $\pi_{\mathrm{GL},q}(a,b) =
-(a \oplus b, a \oplus T_q(b))$ together with \textbf{$\beta$-first $J_q$-coset
-round-robin slot ordering} ($4$ passes of $4^{q-1}$ slots) achieving simultaneous prefix
-optimality across all $2^{q+1}$ row/column strips (up to $K \leq 4^q - 2^q$) and all $4$
-MSB $\FF$-quadrants (up to $K \leq 3 \cdot 4^{q-1}$), and establish at $m = 4$ ($q = 2$,
-$(\FFfour, +) \cong V_4$, $\omega^3 = 1$, $\omega^\top = \omega$) an exact four-tier
-lesion phase diagram culminating in \textbf{zero-slack MDS-sharp $\kappa = 2$ recovery
-across all twelve contiguous $25\%$ lesions} on the $\beta$-first prefix $S^\star_{12}$
-(contrasted with $\alpha$-first $S_{12}$'s $2r^2$ quadrant kernel). Finally,
-\textbf{Epistemic Dual-Rail Operator Holography (EDROH)} achieves decoded fiber
-nonnegativity (and common-mode budget-biased physical synaptic nonnegativity
-$W^\pm_{\mathrm{phys}} = \frac{2B}{D}\mathbf{1}\mathbf{1}^\top + W^\pm \geq 0$),
-$T_0$-safe separation of $\mathrm{UNK}$ from $0_R$, zero-negation global polarity
-inversion via rail swap $P$, exact multi-write defect $\sum|a_i| - |\sum a_i| =
-2\min(M_+, M_-)$, and an associative idempotent-floor summary monoid. All 112 theorems
-are machine-verified in core Lean~4 (\texttt{v4.35.0}; no mathlib, no \texttt{sorry}, no
-\texttt{native\_decide}, no \texttt{Classical.choice}; profile within
-\texttt{[propext, Quot.sound]}).
+Tensor powers of this representation give an orthonormal basis of the
+real matrix algebra and an isometric encoding of matrix-valued coefficients.
+For an affine erasure, the surviving Gram matrix splits into blocks
+indexed by cosets of the annihilator of the erased directions. Each
+block admits recovery by one signed sum whenever the active slots form
+a proper subset of the coset. A Graeco-Latin interleaver and a common
+ordering balance these occupancies simultaneously for row strips,
+column strips, and binary quadrants. On the four-by-four array,
+twelve active slots can be recovered from the twelve surviving tiles
+with condition number two for every such erasure. Finally, pairing a
+support coefficient with a signed coefficient separates an unoccupied
+slot from an admitted zero and measures sign cancellation exactly.
+The accompanying formalization contains 112 core Lean~4 theorems.
 \end{abstract}
+
+\begin{center}
+\begin{minipage}{\dimexpr\linewidth-2\leftmargini\relax}\small
+\textbf{Keywords:} group cohomology, Weyl operators, affine erasures,
+Graeco-Latin interleaving, dual-rail logic, formal verification.\\[4pt]
+\textbf{MSC 2020:} 20J06 (Primary); 81P15, 94B60, 03B53, 68V20 (Secondary).
+\end{minipage}
+\end{center}
+\newpage
 
 \section{Introduction}
 \label{sec:intro}
 
-\subsection{Background and the open thread of \texorpdfstring{Release \#10}{Release 10}}
+The four elements of Belnap's logic record the presence or absence of two
+independent pieces of evidence \cite{belnap}. In the carrier
+$\mathrm{D4}=\{\mathrm{UNK},\mathrm{FAL},\mathrm{TRU},\mathrm{CON}\}=\FF^2$,
+exchange of the rails $P$ and simultaneous complementation $\sigma$
+generate $V_4$. Write $x,y$ for the dual coordinates. The character
+$\chi=x+y$ is the socle differential of the resolved block
+$W_2=\FF\{\mathrm{TRU},\mathrm{FAL}\}$ \cite{socle,rflip}.
+It detects an obstruction even for a wire exchange of negation cost zero, since
+$\mathrm{carry}(P)=1$ and $\mathrm{dec}(P)=0$ \cite{rflip}.
 
-The dual-rail carrier $\mathrm{D4} = \{\mathrm{UNK}, \mathrm{FAL}, \mathrm{TRU},
-\mathrm{CON}\} = (\FF)^2$ of Belnap's four-valued epistemic logic \cite{belnap},
-acted upon by the Klein four-group $V_4 = \langle P, \sigma\rangle$ of dual-rail
-symmetries, is governed in cohomological degree one by a single essential 2-primary
-obstruction: the \emph{carry} (or \emph{R-flip}) character
-$\chi = x + y \in H^1(V_4;\FF) = \FF^2$, realized intrinsically as the nonsplit socle
-differential of the resolved block $W_2 = \FF\{\mathrm{TRU}, \mathrm{FAL}\}$
-\cite{socle,rflip}. Companion releases of the Dual-Rail Carrier Program establish the
-pointed-zero epistemic closure barrier $T_0 = \operatorname{Pol}(\{0\})$ and
-continuous strength--direction decomposition $\RR^2 = \Fix(P) \oplus \Flip(P)$
-\cite{paper1,coatom}, the exact negation-complexity law $\nu(f) = \mathrm{dec}(f)$ on
-the resolved face \cite{cohprice,paper2} together with the one-constant completion of
-the self-dual crown \cite{crown}, degree-three rigidity \cite{degthree}, the receptor
-trichotomy separating $\mathrm{carry}(P) = 1$ from $\mathrm{dec}(P) = 0$
-\cite{rflip}, and the split-positive internal 2-adic module ladder $K_m = (\ZZ/2^m)^2$
-forced by the absence of length-three uniserial $\FF[V_4]$-modules \cite{gammatower}.
+This distinction arises in the pointed clone $T_0=\operatorname{Pol}(\{0\})$
+and the real decomposition $\RR^2=\Fix(P)\oplus\Flip(P)$ \cite{paper1,coatom}.
+Other results on the same carrier include the resolved-face law
+$\nu(f)=\mathrm{dec}(f)$ \cite{cohprice,paper2}, one-constant completion of
+the self-dual crown \cite{crown}, and rigidity in degree three \cite{degthree}.
+The absence of length-three uniserial $\FF[V_4]$-modules leads to the
+split-positive internal tower $K_m=(\ZZ/2^m)^2$ \cite{gammatower}.
 
-In Release \#10 \cite{sibling}, we examined the structural parallel between the
-carrier carry and Haruna's degree-one Bockstein obstructions for transversal diagonal
-gates in CSS quantum error-correcting codes \cite{haruna}. Computing both natural
-$\ZZ/2^m$ coefficient towers on $V_4$ revealed a sharp dilemma:
-\begin{itemize}
-\item In the \textbf{native} tower $H^1(V_4; \ZZ/2^m)$, exponent 2 forces every
-generator image into $\{0, 2^{m-1}\}$, killing mod-2 reduction for all $m \geq 2$,
-while the first Bockstein is nonzero:
-$\beta(\chi) = \chi^2 = x^2 + y^2 \neq 0 \in H^2(V_4;\FF)$.
-\item In the \textbf{sign-twisted} tower $H^1(V_4; \ZZ/2^m_\chi) \cong C_2 \oplus C_2$,
-the reduction-persistent generator $e_m = [(1,1)]$ lifts across every rung with
-\textbf{zero} connecting obstruction, $\delta_m(e_m) = 0$, whereas the transient
-generator $d_m = [(2^{m-1}, 0)]$ is annihilated by reduction ($d_{m+1} \mapsto 0$)
-and carries a \textbf{nonzero} connecting obstruction at every rung
-(\cite[Theorem~5.3]{sibling}):
-\[
-  \delta_m(d_m) = xy \neq 0 \in H^2(V_4;\FF).
-\]
-\end{itemize}
-Under six admissibility axioms (A--F) formalizing a degree-one homology bridge,
-\cite[Theorem~7.1]{sibling} proved that no functor identifies the carrier carry tower
-with a CSS Bockstein tower carrying nonzero persistent obstructions, while
-\cite[\S9]{sibling} deferred positive substrate correspondences to future work.
+Haruna's lifting problem for transversal diagonal gates in CSS codes is
+governed by Bockstein obstructions \cite{haruna}. Yang compared that
+problem with the carrier under six axioms (A--F) for a degree-one
+homology correspondence \cite[Theorem~7.1]{sibling}. With trivial
+coefficients, the image of either generator of $V_4$ in $\ZZ/2^m$ lies
+in $\{0,2^{m-1}\}$. Thus reduction to $\FF$ is zero for $m\ge2$, although
+$\beta(\chi)=\chi^2=x^2+y^2\ne0$. With the sign action of $\chi$,
+the persistent class $e_m=[(1,1)]$ has $\delta_m(e_m)=0$, and the class
+$d_m=[(2^{m-1},0)]$ satisfies $d_{m+1}\mapsto0$ and
+$\delta_m(d_m)=xy$ \cite[Theorems~5.1 and~5.3]{sibling}. The six axioms
+exclude a degree-one identification with a persistent nonzero CSS obstruction.
 
-\subsection{Summary of main results}
+The question left in \cite[\S9]{sibling} is which operators realize the
+transient obstruction. Sections~\ref{sec:cohom} and~\ref{sec:substrate}
+identify a representative of $xy$ with the sign in the Weyl multiplication
+law. The resulting matrix basis raises the question of which coordinates
+can be recovered after a specified set of entries is erased.
+Section~\ref{sec:allq} answers this for affine erasures in terms of
+coset occupancy. Section~\ref{sec:f4} computes the exact spectra for
+twelve erasures of a four-by-four array. Section~\ref{sec:edroh} applies
+the same decoder to the support and signed components of the dual rail.
 
-\begin{enumerate}
-\item \textbf{(Complete invariant classification of $H^2(V_4;\FF)$ and symbolic
-all-$m$ twisted $H^1/\delta_m$ mechanization; \S\ref{sec:cohom}.)} Using
-$\sq_c(g) = c(g,g) \oplus c(1,1)$ and $\comm_c(g,h) = c(g,h) \oplus c(h,g)$ on the
-unnormalized bar complex \cite{brown}, we prove universal polarization and cocycle
-completeness across $Z^2(V_4;\FF)$, partitioning the eight extension classes into four
-\textbf{abelian} extensions $\im(\beta) = \langle x^2, y^2\rangle$ ($C_2^3$ and three
-$C_4 \times C_2$) and four \textbf{non-abelian} extensions outside $\im(\beta)$ (three
-$D_8$ and one $Q_8$), and mechanize \cite[Theorems~5.1 and 5.3]{sibling} symbolically
-for all $m \geq 1$ with closed-form $Z^1$ coordinate uniqueness, exponent-$2$ relations,
-and the pointwise identity $(\delta_\chi \tilde{d}_m)(g,h) = 2^m \cdot y(g)x(h)$ across
-$V_4 \times V_4$ (Theorem~\ref{thm:allm}).
-
-\item \textbf{(Combinatorial substrate dictionary and $\chi_\sigma$-corrected Walsh
-equivariance; \S\ref{sec:substrate}.)} Diagonal projectors $P_u \in \Mat_2(\ZZ)$
-realize $\wedge_k, \vee_k, \sigma, P$, whereas every multiplicative meet-homomorphism
-$(\mathrm{D4}, \wedge_k) \to D_8$ collapses to $+I_2$. Passing to Walsh reflections
-$R_u = I_2 - 2P_u \in \{\pm I_2, \pm Z_1\}$ yields the exact
-\textbf{$\chi_\sigma$-corrected Walsh equivariance} law
-$R_{g \cdot u} = (-1)^{y(g)}\rho_{\mathrm{WC}}(g)R_u\rho_{\mathrm{WC}}(g)^\top$ across
-$V_4 \times \mathrm{D4}$ and reconstructs $\Mat_2(\RR)$ via $\rho_{\mathrm{WC}}(x,y) =
-X_1^x Z_1^y : V_4 \to D_8$ (Theorems~\ref{thm:projdict}--\ref{thm:d8bridge}).
-
-\item \textbf{(All-$q$ MUOFI, affine coset FWHT block recovery, and simultaneous
-all-$q$ $\beta$-first optimality; \S\ref{sec:allq}.)} The twisted group algebra
-$\RR^{(-1)^{c_{\mathrm{WC},q}}}[V_4^q] \cong \Mat_{2^q}(\RR)$ yields an entrywise-flat
-($1/D^2$) orthonormal operator-fiber atlas $\{(\mathcal{E}_k,\mathcal{D}_k)\}_{k=0}^{4^q-1}$
-(Theorems~\ref{thm:extra}--\ref{thm:muofi}). Symbolically for all $q \geq 1$, any
-$d$-dimensional affine erasure $E = t \oplus \im(\varphi) \subseteq (\FF^q)^2$ ($h =
-2^{2q-d}$) cancels quadratic chirps and decomposes the $4^q \times 4^q$ Gram matrix into
-$2^d$ decoupled $H$-cosets admitting \textbf{$O(s)$ inversion-free FWHT scalar-corrected
-recovery} for $s < h$ (Theorem~\ref{thm:affinefwht}); for all $q \geq 2$, combining
-$\pi_{\mathrm{GL},q}$ with \textbf{$\beta$-first $J_q$-coset round-robin ordering} ($4$
-passes of $4^{q-1}$ slots) achieves simultaneous prefix optimality across all $2^{q+1}$
-strips ($K \leq 4^q - 2^q$) and all $4$ MSB $\FF$-quadrants ($K \leq 3 \cdot 4^{q-1}$)
-(Theorems~\ref{thm:allqgl} and \ref{thm:betarr}).
-
-\item \textbf{($\FFfour$-affine Graeco-Latin interleaving, $\alpha/\beta$ quadrant
-asymmetry, and all-12-lesion $\kappa = 2$ MDS recovery; \S\ref{sec:f4}.)} At $m = 4$
-($q = 2$, $\omega^3 = 1$, $\omega^\top = \omega$ \cite{crss}), $\pi_{\mathrm{GL}}(a,b)
-= (a+b, a+\omega b)$ yields $\kappa = 1$ at $K=4$, $\kappa = \sqrt{2}$ at $K=6,8$
-(with uniform $3$-point spectrum $\{(1/2)^2, (3/4)^2, 1^2\}$ across \textbf{all 12
-lesions} on $S^\star_6$), and at $K=12$: $\alpha$-first $S_{12}$ has $\kappa = 2$ on
-all $8$ strips versus a $2r^2$-dimensional kernel on quadrants, whereas
-\textbf{$\beta$-first $S^\star_{12}$} achieves \textbf{exact $\kappa = 2$ and zero
-nullspace across all 12 lesions simultaneously} (Theorem~\ref{thm:f4phase}).
-
-\item \textbf{(EDROH and idempotent-floor monoid; \S\ref{sec:edroh}.)} Pairing
-$W^{(s)} \in \Fix(P)$ with $W^{(d)} \in \Flip(P)$ yields decoded fiber nonnegativity
-(plus budget-biased physical synaptic nonnegativity), $T_0$ floor safety, zero-negation
-polarity swap $P$, exact multi-write defect $\sum|a_i| - |\sum a_i| = 2\min(M_+, M_-)$,
-and an associative idempotent-floor summary monoid
-(Theorems~\ref{thm:edroh}--\ref{thm:idemfloor}).
-\end{enumerate}
-
-\section{Complete Invariant Classification of \texorpdfstring{$H^2(V_4;\FF)$}{H2(V4; F2)} and the \texorpdfstring{All-$m$}{All-m} Identity}
+\section{Central extensions and the twisted connecting map}
 \label{sec:cohom}
 
-\subsection{The inhomogeneous bar complex and gauge-free invariants}
-
-Write $V_4 = \{1, P, \sigma, \sigma P\} \cong \FF^2$ in coordinates
-$g = (x(g), y(g)) \in \FF^2$, where $P = (1,0)$, $\sigma = (0,1)$,
-$\sigma P = (1,1)$, and $1 = (0,0)$, with group law given by componentwise XOR
-$\oplus$. The three nonzero characters in $H^1(V_4;\FF) = \Hom(V_4,\FF)$ are
-$x = \chi_P$, $y = \chi_\sigma$, and the carry $\chi = x \oplus y$ \cite{rflip}.
-
-In the full \textbf{unnormalized} inhomogeneous bar complex $C^\bullet(V_4;\FF)$ with
-trivial $V_4$-action \cite[Ch.~IV]{brown}, $C^1 = \{f : V_4 \to \FF\}$ ($\dim = 4$)
-has differential $(\delta^1 f)(g,h) = f(g) \oplus f(h) \oplus f(gh)$, and
-$C^2 = \{c : V_4 \times V_4 \to \FF\}$ ($\dim = 16$) has differential
+\subsection{Squaring on the cyclic subgroups}
+Write $V_4=\{1,P,\sigma,\sigma P\}$ with coordinates $g=(x(g),y(g))$,
+so $P=(1,0)$, $\sigma=(0,1)$ and multiplication is componentwise
+addition $\oplus$ in $\FF$. The nonzero characters are $x=\chi_P$,
+$y=\chi_\sigma$ and $\chi=x\oplus y$. With trivial coefficients the
+inhomogeneous bar differentials are \cite[Ch.~IV]{brown}
 \[
-  (\delta^2 c)(g, h, k) = c(h, k) \oplus c(gh, k) \oplus c(g, hk) \oplus c(g, h).
+\begin{aligned}
+ (\delta^1 f)(g,h)&=f(g)\oplus f(h)\oplus f(gh),\\
+ (\delta^2 c)(g,h,k)&=c(h,k)\oplus c(gh,k)\oplus c(g,hk)\oplus c(g,h).
+\end{aligned}
 \]
-Since $\ker(\delta^1) = \Hom(V_4,\FF)$ has dimension $2$,
-$B^2(V_4;\FF) = \im(\delta^1)$ has dimension $4 - 2 = 2$ ($|B^2| = 4$; in the
-normalized subcomplex where $f(1) = 0$, $\dim C^1_{\mathrm{norm}} = 3$ and
-$|B^2_{\mathrm{norm}}| = 2$). Since $H^*(V_4;\FF) = \FF[x,y]$ \cite[Ch.~II--III]{adem},
-$\dim H^2(V_4;\FF) = 3$ ($\dim Z^2 = 5$, $|Z^2| = 32$) with basis represented by
-$(x \smile x)(g,h) = x(g)x(h)$, $(x \smile y)(g,h) = x(g)y(h)$,
-$(y \smile y)(g,h) = y(g)y(h)$. Define also $c_{\mathrm{WC}}(g, h) := (y \smile x)(g, h)
-= y(g)x(h)$.
+We use unnormalized cochains. Since $\dim C^1=4$ and
+$\ker\delta^1=\Hom(V_4,\FF)$ has dimension two, $|B^2|=4$.
+Imposing $f(1)=0$ gives $\dim C^1_{\rm norm}=3$ and $|B^2_{\rm norm}|=2$.
+The ring $H^*(V_4;\FF)=\FF[x,y]$ gives $\dim H^2=3$ \cite[Chs.~II--III]{adem}.
+Thus $\dim C^2=16$, $\dim Z^2=5$, and $|Z^2|=32$. Representatives of
+$x^2,xy,y^2$ are $x(g)x(h),x(g)y(h),y(g)y(h)$, respectively. The
+order of the arguments in the cochain $c_{\WC}(g,h)=y(g)x(h)$ will matter.
 
-\begin{definition}
+\begin{definition}[Cyclic restriction signature]
 \label{def:sqcomm}
-For any $c \in C^2(V_4;\FF)$, define $\sq_c(g) := c(g, g) \oplus c(1, 1)$,
-$\comm_c(g, h) := c(g, h) \oplus c(h, g)$, and $\resSig(c) := (\sq_c(P),\,
-\sq_c(\sigma),\, \sq_c(\sigma P)) \in \FF^3$.
+For $c\in C^2(V_4;\FF)$ put
+\[
+ \sq_c(g)=c(g,g)\oplus c(1,1),\qquad
+ \comm_c(g,h)=c(g,h)\oplus c(h,g).
+\]
+The \emph{cyclic restriction signature} is
+$\resSig(c)=(\sq_c(P),\sq_c(\sigma),\sq_c(\sigma P))$.
 \end{definition}
 
 \begin{proposition}[Coboundary invariance and polarization]
 \label{prop:polar}
-Let $g, h \in V_4$.
+Let $g,h\in V_4$.
 \begin{enumerate}
-\item For every (possibly unnormalized) $f \in C^1(V_4;\FF)$, $\sq_{\delta^1 f}(g) = 0$
-and $\comm_{\delta^1 f}(g,h) = 0$; hence $\sq$, $\comm$, and $\resSig$ descend to
-well-defined homomorphisms on $H^2(V_4;\FF)$.
-\item For every $c \in Z^2(V_4;\FF)$ and all $g, h \in V_4$,
-$\sq_c(gh) = \sq_c(g) \oplus \sq_c(h) \oplus \comm_c(g,h)$.
-\item Given $c \in Z^2(V_4;\FF)$, let $E_c = \FF \times V_4$ with product
-$(z_1,g_1)(z_2,g_2) = (z_1 \oplus z_2 \oplus c(g_1,g_2), g_1 g_2)$. Then $E_c$ is a
-central extension $1 \to \FF \to E_c \to V_4 \to 1$ with identity $e = (c(1,1), 1)$;
-every lift $u = (z,g) \in E_c$ satisfies $u^2 = (c(1,1) \oplus \sq_c(g), 1)$, and
-lifts $u = (z_1,g)$, $v = (z_2,h)$ commute iff $\comm_c(g,h) = 0$.
+\item For every $f\in C^1(V_4;\FF)$, $\sq_{\delta^1 f}(g)=0$ and
+$\comm_{\delta^1 f}(g,h)=0$. Thus $\sq$, $\comm$ and $\resSig$ induce
+linear maps on $H^2(V_4;\FF)$.
+\item Every $c\in Z^2(V_4;\FF)$ satisfies
+$\sq_c(gh)=\sq_c(g)\oplus\sq_c(h)\oplus\comm_c(g,h)$.
+\item The product
+$(z,g)(z',h)=(z\oplus z'\oplus c(g,h),gh)$ makes $E_c=\FF\times V_4$
+a central extension of $V_4$ by $\FF$, with identity $(c(1,1),1)$.
+A lift of $g$ squares to $(c(1,1)\oplus\sq_c(g),1)$.
+Lifts of $g,h$ commute if and only if $\comm_c(g,h)=0$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) Since $g^2 = 1$ in $V_4$, $(\delta^1 f)(g,g) = f(1) = (\delta^1 f)(1,1)$, so
-$\sq_{\delta^1 f}(g) = 0$; since $gh = hg$, $\comm_{\delta^1 f}(g,h) = 0$.
-(2)--(3) Setting $g = h = 1$ and $h = k = 1$ in $\delta^2 c = 0$ gives
-$c(1,k) = c(1,1) = c(g,1)$, so $e = (c(1,1),1)$ is the identity of $E_c$. For
-$u = (z_1,g)$ and $v = (z_2,h)$, $u^2 = (c(1,1) \oplus \sq_c(g), 1)$ and $uv = vu \iff
-\comm_c(g,h) = 0$; comparing $(uv)^2 = (c(1,1) \oplus \comm_c(g,h), 1) \cdot u^2 v^2$
-relative to $e$ yields $\sq_c(gh) = \sq_c(g) \oplus \sq_c(h) \oplus \comm_c(g,h)$.
+Since $g^2=1$, $(\delta^1 f)(g,g)=f(1)=(\delta^1 f)(1,1)$.
+Since $gh=hg$, $\delta^1 f$ is symmetric. Linearity in $c$ proves (i).
+For (ii) and (iii), write $\epsilon=c(1,1)$. Substitution of $(1,1,h)$
+and $(g,1,1)$ in the cocycle equation gives $c(1,h)=c(g,1)=\epsilon$.
+The same equation is associativity of the displayed product.
+The kernel elements $z_t=(\epsilon\oplus t,1)$ are central, with
+$z_0$ the identity. For $u=(z,g)$ we have $u^2=z_{\sq_c(g)}$, so
+$u^4=z_0$ and every element is invertible. The projection onto $V_4$
+has kernel $\{z_0,z_1\}$. Comparing $uv$ and $vu$ gives
+$vu=z_{\comm_c(g,h)}uv$. Consequently $(uv)^2=z_{\comm_c(g,h)}u^2v^2$.
+Taking the kernel coordinate proves the polarization formula.
 \end{proof}
 
-\begin{theorem}[Classification of central extensions of $V_4$ by $\FF$]
+Table~\ref{tab:extensions} lists the invariants by extension class.
+Writing each triple as a binary word makes the commutator coordinate
+and the three restrictions directly comparable.
+
+\begin{table}[!htbp]
+\centering
+\caption{Central extension classes in the basis $x^2,xy,y^2$. The signatures
+are ordered by $P,\sigma,\sigma P$. The last column counts elements of order four.}
+\label{tab:extensions}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Class & $(a,b,d)$ & $\resSig$ & $\comm_c(P,\sigma)$ & Group & Count\\
+\midrule
+$0$           & $000$ & $000$ & $0$ & $C_2^3$       & $0$\\
+$x^2$         & $100$ & $101$ & $0$ & $C_4\times C_2$ & $4$\\
+$y^2$         & $001$ & $011$ & $0$ & $C_4\times C_2$ & $4$\\
+$x^2+y^2$     & $101$ & $110$ & $0$ & $C_4\times C_2$ & $4$\\
+\midrule
+$xy$          & $010$ & $001$ & $1$ & $D_8$ & $2$\\
+$x^2+xy$      & $110$ & $100$ & $1$ & $D_8$ & $2$\\
+$xy+y^2$      & $011$ & $010$ & $1$ & $D_8$ & $2$\\
+$x^2+xy+y^2$  & $111$ & $111$ & $1$ & $Q_8$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{theorem}[Central extensions of the Klein four-group]
 \label{thm:h2class}
+The cyclic restrictions classify extensions with fixed kernel and quotient.
 \begin{enumerate}
-\item $\resSig : H^2(V_4;\FF) \to \FF^3$ is an $\FF$-linear bijection sending
-$[a x^2 + b xy + d y^2] \mapsto (a, d, a \oplus b \oplus d)$, with inverse
-$(r_P, r_\sigma, r_{\sigma P}) \mapsto [r_P x^2 + (r_P \oplus r_\sigma \oplus
-r_{\sigma P})xy + r_\sigma y^2]$.
-\item $c_{\mathrm{WC}} = y \smile x$ and $x \smile y$ are cohomologous:
-$c_{\mathrm{WC}} \oplus (x \smile y) = \delta^1 f_{\sigma P}$, where
-$f_{\sigma P}(g) = x(g)y(g)$.
-\item $\im(\beta) = \langle x^2, y^2\rangle = \ker(\comm_{P,\sigma})$ ($b = 0$)
-comprises the four \textbf{abelian} extensions: $[0] \leftrightarrow C_2^3$
-($(a,b,d) = (0,0,0)$, $\resSig = (0,0,0)$) and the three $C_4 \times C_2$ classes
-$[x^2]$ ($(1,0,0)$), $[y^2]$ ($(0,0,1)$), and $\beta(\chi) = [x^2 + y^2]$ ($(1,0,1)$),
-with $\resSig = (1,0,1), (0,1,1), (1,1,0)$.
-\item $H^2(V_4;\FF) \setminus \im(\beta) = \{\comm_c(P,\sigma) = 1\}$ ($b = 1$)
-comprises the four \textbf{non-abelian} extensions: three dihedral $D_8$ classes ---
-$[c_{\mathrm{WC}}] = [xy]$ ($(a,b,d)=(0,1,0)$, $\resSig = (0,0,1)$), $[x^2+xy]$
-($(1,1,0)$, $(1,0,0)$), $[xy+y^2]$ ($(0,1,1)$, $(0,1,0)$) --- and one quaternion $Q_8$
-class $[x^2+xy+y^2]$ ($(1,1,1)$, $(1,1,1)$). In particular, $[c_{\mathrm{WC}}] \notin
-\im(\beta)$ (and unlike the split-positive abelian module ladder $K_2 = (\ZZ/4)^2$ of
-\cite{gammatower}, whose $K_1$ character $x$ pulls back to the $W_2$ carry $\chi = x
-\oplus y$ of \cite{socle} under $\varphi(P) = P$, $\varphi(\sigma) = P\sigma$, the
-central extension $E_{c_{\mathrm{WC}}} \cong D_8$ is genuinely non-abelian).
+\item The map $\resSig:H^2(V_4;\FF)\to\FF^3$ is a linear isomorphism.
+It takes $[a x^2+bxy+d y^2]$ to $(a,d,a\oplus b\oplus d)$.
+Its inverse takes $(r_P,r_\sigma,r_{\sigma P})$ to
+$[r_Px^2+(r_P\oplus r_\sigma\oplus r_{\sigma P})xy+r_\sigma y^2]$.
+\item $c_{\WC}=y\smile x$ satisfies
+$c_{\WC}\oplus(x\smile y)=\delta^1 f_{\sigma P}$, where
+$f_{\sigma P}(g)=x(g)y(g)$.
+\item The image of the ordinary Bockstein is the hyperplane
+$\langle x^2,y^2\rangle=\ker(\comm_{P,\sigma})$ given by $b=0$.
+It consists of the split class and three classes with group $C_4\times C_2$,
+including $\beta(\chi)=[x^2+y^2]$.
+\item The complementary coset $b=1$ consists of three dihedral classes
+and one quaternion class. In particular $[c_{\WC}]=[xy]\notin\im(\beta)$.
+The coordinates and signatures are given in Table~\ref{tab:extensions}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1)--(2) $\sq_{x^2} = (1,0,1)$, $\sq_{y^2} = (0,1,1)$, $\sq_{xy} = (0,0,1)$ span
-$\FF^3$, and expanding $f_{\sigma P}(gh) = (x_1 \oplus x_2)(y_1 \oplus y_2)$ gives
-$\delta^1 f_{\sigma P} = (x \smile y) \oplus c_{\mathrm{WC}}$.
-(3)--(4) $\comm_c(P,\sigma) = b$ and $\beta(\alpha_1 x + \alpha_2 y) = \alpha_1 x^2 +
-\alpha_2 y^2$, so $\im(\beta) = \{b = 0\}$. Counting order-$4$ elements via
-$2 \cdot \operatorname{wt}(\resSig(c))$ separates $C_2^3$ ($0$), $C_4 \times C_2$
-($4$), $D_8$ ($2$), and $Q_8$ ($6$).
+The signatures of $x^2,y^2,xy$ are $(1,0,1),(0,1,1),(0,0,1)$.
+Solving for their coefficients gives (i). Completeness also follows
+directly on cocycles. If the signature is zero, polarization makes
+lifts of $P,\sigma$ commute and their squares are the identity.
+These lifts extend to a group section $g\mapsto(f(g),g)$. Its
+multiplication law gives $c(g,h)=f(g)\oplus f(h)\oplus f(gh)$,
+so the kernel consists exactly of coboundaries.
+Expanding $(x(g)\oplus x(h))(y(g)\oplus y(h))$ proves (ii).
+For a character $\lambda$ take its lift with values $0,1$ in $\ZZ/4$.
+Its ordinary coboundary is $2\lambda(g)\lambda(h)$, so
+$\beta(\lambda)=\lambda^2$ and $\beta(ax+dy)=ax^2+dy^2$.
+Evaluation of the commutator on $(P,\sigma)$ gives $b$. Abelianity
+can therefore be tested on these two generators and the central kernel.
+
+Each nonzero signature entry contributes two elements of order four,
+by Proposition~\ref{prop:polar}. In the abelian case exponent two
+gives $C_2^3$, and exponent four gives $C_4\times C_2$ by the
+classification of finite abelian groups. In the nonabelian case of
+weight one, choose lifts of the two independent quotient involutions
+with square one. They generate the group since their commutator is
+$z_1$, and their product has order four. These are the dihedral
+relations. For weight three, two independent lifts satisfy
+$u^2=v^2=z_1$ and $vuv^{-1}=u^{-1}$. These are the quaternion relations,
+and the group has order eight. This proves (iii) and (iv).
 \end{proof}
 
-\subsection{\texorpdfstring{All-$m$}{All-m} twisted \texorpdfstring{$H^1$}{H1} completeness and pointwise connecting identity}
 
-Let $A_m = \ZZ/2^m_\chi$ carry $g \cdot a = (-1)^{\chi(g)} a$ \cite[\S5]{sibling},
-with $e_m(g) = \chi(g) \in \{0,1\}$ and $d_m(g) = 2^{m-1} x(g) \in \{0, 2^{m-1}\}$.
 
-\begin{theorem}[All-$m$ twisted $H^1$ completeness, uniqueness, and pointwise connecting identity]
+The module ladder $K_2=(\ZZ/4)^2$ provides a different use of degree-one
+data \cite{gammatower}. Under $\varphi(P)=P$ and $\varphi(\sigma)=P\sigma$,
+the character $x$ of $K_1$ pulls back to the carry $\chi$ on $W_2$
+\cite{socle}. Indeed $\varphi^*x=x\oplus y$, $\varphi^*y=y$ and
+$\varphi^*(xy)=xy\oplus y^2$. The group of the extension selected by
+$c_{\WC}$ is nonabelian.
+
+\subsection{The connecting cocycle at each level}
+Put $A_m=(\ZZ/2^m)_\chi$, with $g\cdot a=(-1)^{\chi(g)}a$, and use
+$\delta^0 c(g)=g\cdot c-c$. The reduction $A_{m+1}\to A_m$ has kernel
+$2^m A_{m+1}\cong\FF$ with trivial action. Let $\delta_m$ be the
+resulting connecting map. We use the same symbols for cocycles and
+their classes when the distinction is clear \cite[\S5]{sibling}.
+
+\begin{theorem}[Coordinates and pointwise lifting obstruction]
 \label{thm:allm}
-For every integer $m \geq 1$, set $p = 2^{m-1}$ so that $A_m = \ZZ/2p$ and
-$A_{m+1} = \ZZ/4p$.
+Let $m\ge1$, $p=2^{m-1}$, $A_m=\ZZ/(2p)$ and $A_{m+1}=\ZZ/(4p)$ with
+the indicated actions. Set $e_m(g)=\chi(g)$ and $d_m(g)=p\,x(g)$.
 \begin{enumerate}
-\item In $Z^1(V_4; A_m)$, $2e_m \equiv \delta^0(p-1) \pmod{2p}$ and $2d_m \equiv 0
-\pmod{2p}$, so $[e_m]$ and $[d_m]$ have exact order $2$. Every normalized twisted
-$1$-cocycle $f : V_4 \to \{0,\dots,2p-1\}$ decomposes uniquely on
-$\{0,1\}^2 \times \ZZ/p\ZZ$ ($4p$ distinct cocycles) with
-$c_e = (f(\sigma) \bmod 2) \in \{0,1\}$, $c_d = \mathbf{1}_{f(\sigma P)=p} \in \{0,1\}$,
-and $c = (p - \lfloor f(\sigma)/2\rfloor) \bmod p$:
+\item Every normalized twisted cocycle $f$, written with values in
+$\{0,\ldots,2p-1\}$, has the unique decomposition
 \[
-  f(g) \equiv c_e e_m(g) + c_d d_m(g) + (\delta^0 c)(g) \pmod{2p}
-  \qquad \forall g \in V_4.
+ f(g)\equiv c_e e_m(g)+c_d d_m(g)+(\delta^0c)(g)\pmod{2p},
+ \qquad (c_e,c_d,c)\in\{0,1\}^2\times\ZZ/p\ZZ .
 \]
-\item Lift $d_m$ to $\tilde{d}_m : V_4 \to A_{m+1}$ by
-$\tilde{d}_m(g) = p \cdot x(g) \in \{0, p\}$. Then for \textbf{all} sixteen pairs
-$(g,h) \in V_4 \times V_4$,
+Here $c_e=f(\sigma)\bmod2$, $c_d=\one_{f(\sigma P)=p}$ and
+$c=(p-\lfloor f(\sigma)/2\rfloor)\bmod p$. There are $4p$ cocycles.
+The identities $2e_m=\delta^0(p-1)$ and $2d_m=0$ hold modulo $2p$,
+and $H^1(V_4;A_m)=\langle[e_m],[d_m]\rangle\cong C_2\oplus C_2$.
+\item Lift $d_m,e_m$ by the same integer formulas to $A_{m+1}$.
+For all sixteen ordered pairs $(g,h)$ one has
 \[
-  (\delta_\chi \tilde{d}_m)(g, h)
-  := \big(\tilde{d}_m(g) + (-1)^{\chi(g)}\tilde{d}_m(h) - \tilde{d}_m(gh)\big) \bmod 4p
-  = 2p \cdot y(g)x(h) = 2^m c_{\mathrm{WC}}(g, h),
+ (\delta_\chi\tilde d_m)(g,h)=2p\,y(g)x(h)=2^m c_{\WC}(g,h)
+ \quad\text{in }A_{m+1},\qquad \delta_\chi\tilde e_m=0.
 \]
-whereas $(\delta_\chi \tilde{e}_m)(g,h) = 0$ identically on $V_4 \times V_4$ for
-$\tilde{e}_m(g) = \chi(g)$.
+Thus $\delta_m(d_m)=[xy]$ and $\delta_m(e_m)=0$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) $(\delta^0(p-1))(g) = 2(p-1)\chi(g) \equiv -2\chi(g) \pmod{2p}$ gives $2e_m +
-\delta^0(p-1) \equiv 0$, while $2d_m = 2px \equiv 0$. From $(\delta_\chi f)(P,\sigma) =
-(\delta_\chi f)(\sigma,P) = 0$, either $(f(\sigma P), f(P)) = (0, f(\sigma))$ or
-$(p, (f(\sigma)+p)\bmod 2p)$; writing $f(\sigma) = 2k + c_e$ and $c = (p-k)\bmod p$
-gives existence, and evaluating at $\sigma P$ and $\sigma$ proves uniqueness on
-$\{0,1\}^2 \times \ZZ/p\ZZ$.
-(2) Over $\ZZ$, $\tilde{d}_m(g) + (-1)^{\chi(g)}\tilde{d}_m(h) - \tilde{d}_m(gh) =
-2p(x(g)-\chi(g))x(h)$, which reduces mod $4p$ to $0$ when $y(g)=0$ and to $2px(h)$ when
-$y(g)=1$.
+The equality $\chi(gh)=\chi(g)+(-1)^{\chi(g)}\chi(h)$ in integers
+proves the assertion for $\tilde e_m$ and shows $e_m$ is a cocycle.
+For $d_m$, the integer expression for its twisted coboundary is
+\[
+ p x(g)+(-1)^{\chi(g)}p x(h)-p x(gh)
+       =2p\bigl(x(g)-\chi(g)\bigr)x(h).
+\]
+It vanishes modulo $2p$. Modulo $4p$ its residue is $2p\,y(g)x(h)$,
+since $x(g)-\chi(g)\equiv y(g)\pmod2$. Its support consists of
+$\{\sigma,\sigma P\}\times\{P,\sigma P\}$. Division in the kernel
+by $2p$ and Theorem~\ref{thm:h2class}(ii) give (ii).
+
+For (i), the two generator orders in the cocycle law yield
+$f(\sigma P)=f(P)-f(\sigma)=f(\sigma)-f(P)$ in $A_m$. Thus
+$f(\sigma P)\in\{0,p\}$ and $f(P)=f(\sigma)+f(\sigma P)$.
+If $f(\sigma)=2k+c_e$, then $-2c\equiv2k\pmod{2p}$ has exactly
+one solution modulo $p$, namely $c=-k\bmod p$. Since
+$(\delta^0 c)(g)=-2c\,\chi(g)$, the displayed decomposition now
+agrees at $\sigma,\sigma P,P$ and at the identity. Conversely each
+parameter triple gives a cocycle. Its values at $\sigma P$ and $\sigma$
+recover $c_d,c_e,c$ in that order. Finally
+$-2(p-1)\chi(g)\equiv2e_m(g)$ and $2p\,x(g)\equiv0$ modulo $2p$.
+Uniqueness makes the two nonzero classes independent, so each has
+order two. Reduction sends $e_{m+1}$ to $e_m$ and $d_{m+1}$ to zero.
 \end{proof}
 
-\section{Substrate Bridge and \texorpdfstring{$\chi_\sigma$}{chi\_sigma}-Corrected Walsh Equivariance}
+\begin{clarification}[Coboundary sign]
+In the proof of the coordinate formula the degree-zero differential
+is $\delta^0 c(g)=g\cdot c-c=-2c\,\chi(g)$. With this convention,
+used in \texttt{WCAtlas}, the exponent relation is
+$2e_m=\delta^0(p-1)$ and the coordinate is $c=-k\bmod p$.
+The opposite sign in the earlier proof was inconsistent with these
+two formulas.
+\end{clarification}
+
+\FloatBarrier
+\section{Walsh reflections and the dihedral realization}
 \label{sec:substrate}
 
-On $\RR^2 = \RR\{e_+, e_-\}$ \cite[\S2.5]{paper1}, set $I_2 =
-\bigl(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\bigr)$, $X_1 =
-\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $Z_1 =
-\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, $\tilde{H}_2 =
-\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr) = \sqrt{2}H_2$, $P_u :=
-\operatorname{diag}(u_+, u_-)$, $R_u := I_2 - 2P_u = \operatorname{diag}((-1)^{u_+},
-(-1)^{u_-})$ for $u \in \mathrm{D4} = \{0,1\}^2$, standard $V_4$-action $P(u_+,u_-) =
-(u_-,u_+)$, $\sigma(u_+,u_-) = (1-u_+,1-u_-)$, and $\rho_{\mathrm{WC}}(x,y) :=
-X_1^x Z_1^y : V_4 \to D_8$.
+On the real rail plane $\RR^2=\RR\{e_+,e_-\}$ \cite[\S2.5]{paper1}, set
+\[
+ I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+ X_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z_1=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ \tilde H_2=\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\sqrt2\,H_2 .
+\]
+For $u=(u_+,u_-)\in\mathrm{D4}$ define $P_u=\operatorname{diag}(u_+,u_-)$
+and $R_u=I_2-2P_u$. Rail exchange is $P(u_+,u_-)=(u_-,u_+)$ and
+complementation is $\sigma(u_+,u_-)=(1-u_+,1-u_-)$. Write
+$\rho_{\WC}(g)=X_1^{x(g)}Z_1^{y(g)}$. Figure~\ref{fig:cohom-bridge}
+locates this section of the dihedral extension in the cohomology calculation.
 
-\begin{theorem}[Projector lattice and $\chi_\sigma$-corrected Walsh equivariance]
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  box/.style={draw=#1!65,fill=#1!4,line width=.55pt,rounded corners=1.5pt,
+              align=center,inner xsep=3pt,inner ysep=5pt},
+  edge/.style={-{Stealth[length=1.65mm]},draw=atlasink,line width=.65pt},
+  head/.style={font=\small\sffamily\bfseries,text=atlasink}]
+\node[head] at (3.95,.15) {(a) Coefficient towers and extension classes};
+\node[head] at (11.75,.15) {(b) Real operator realization};
+\draw[black!22] (8.24,.13)--(8.24,-5.74);
+\node[box=atlasblue,text width=3.52cm,minimum height=1.40cm] (n) at (1.9,-1.10)
+ {Trivial action\\$H^1(V_4;\ZZ/2^m)$\\$\mathrm{red}_2=0$ for $m\ge2$};
+\node[box=atlasteal,text width=3.77cm,minimum height=1.40cm] (t) at (5.95,-1.10)
+ {Sign action\\$H^1(V_4;A_m)=\langle e_m,d_m\rangle$\\$\cong C_2\oplus C_2$};
+\node[box=atlasblue,text width=3.52cm,minimum height=1.18cm] (bn) at (1.90,-3.00)
+ {$\beta(\chi)=x^2+y^2$\\$\in\im(\beta)$};
+\node[box=atlasteal,text width=3.77cm,minimum height=1.18cm] (bt) at (5.95,-3.00)
+ {$\delta_m(e_m)=0$\\$\delta_m(d_m)=[c_{\WC}]=[xy]$\\$[xy]\notin\im(\beta)$};
+\draw[edge] (n)--(bn); \draw[edge] (t)--(bt);
+\node[box=atlasblue,text width=3.52cm,minimum height=1.05cm] (hn) at (1.90,-4.88)
+ {$\comm_c(P,\sigma)=0$\\$C_2^3$, three $C_4\times C_2$};
+\node[box=atlasteal,text width=3.77cm,minimum height=1.05cm] (ht) at (5.95,-4.88)
+ {$\comm_c(P,\sigma)=1$\\three $D_8$, one $Q_8$};
+\draw[edge] (bn)--(hn); \draw[edge] (bt)--(ht);
+\node[font=\small] at (3.95,-5.85) {$H^2(V_4;\FF)\cong\FF^3$};
+
+\node[box=atlasblue,text width=4.75cm] (rail) at (11.75,-.72) {Knowledge lattice $\mathrm{D4}$};
+\node[box=atlasblue,text width=4.75cm] (wal) at (11.75,-2.25) {Diagonal signs $\{\pm I_2,\pm Z_1\}$};
+\node[box=atlasteal,text width=4.75cm] (dih) at (11.75,-3.80)
+ {$D_8=\{\pm\rho_{\WC}(g):g\in V_4\}$};
+\node[box=atlasteal,text width=4.75cm] (gam) at (11.75,-5.35)
+ {$\{\Gamma_g:g\in V_4\}$ spans $\Mat_2(\RR)$};
+\draw[edge,atlasteal,dashed] (bt.east)--++(.50,0) |- (dih.west);
+\draw[edge] (rail)--node[right,font=\footnotesize] {$R_u=I_2-2P_u$} (wal);
+\draw[edge] (wal)--node[right,font=\footnotesize] {adjoin $\rho_{\WC}(P)=X_1$} (dih);
+\draw[edge] (dih)--node[right,font=\footnotesize] {$\Gamma_g=\tilde H_2\rho_{\WC}(g)$} (gam);
+\end{tikzpicture}
+\caption{The cohomological bifurcation and its realization on two rails.
+The ordinary Bockstein and the transient twisted class lie on opposite
+sides of the commutator partition. The section $g\mapsto X_1^{x(g)}Z_1^{y(g)}$
+has factor set $c_{\WC}$. Multiplication of its four representatives by
+$\tilde H_2$ gives the indicated basis.}
+\label{fig:cohom-bridge}
+\end{figure}
+
+\begin{theorem}[Projector lattice and signed Walsh equivariance]
 \label{thm:projdict}
+The projector and reflection representations have the following properties.
 \begin{enumerate}
-\item $u \mapsto P_u$ embeds $\mathrm{D4}$ injectively onto diagonal projectors:
+\item The assignment $u\mapsto P_u$ is a bijection onto the diagonal
+projectors in $\Mat_2(\ZZ)$ and satisfies
 \[
-  P_u^2 = P_u, \quad P_u P_v = P_{u \wedge_k v}, \quad
-  P_u + P_v - P_u P_v = P_{u \vee_k v}, \quad
-  I_2 - P_u = P_{\sigma(u)}, \quad X_1 P_u X_1^\top = P_{P(u)}.
+\begin{aligned}
+ P_u^2&=P_u, & P_uP_v&=P_{u\wedge_k v}, &
+ P_u+P_v-P_uP_v&=P_{u\vee_k v},\\
+ I_2-P_u&=P_{\sigma(u)}, & X_1P_u X_1^\top&=P_{P(u)} .
+\end{aligned}
 \]
-Conversely, $+I_2$ is the unique idempotent in $D_8$, so every meet-semilattice
-homomorphism $\varphi : (\mathrm{D4}, \wedge_k) \to D_8$ satisfies $\varphi(u) = +I_2$
-for all $u \in \mathrm{D4}$.
-\item $u \mapsto R_u$ is an isomorphism $(\mathrm{D4}, \oplus) \to \{\pm I_2, \pm Z_1\}$
-mapping $\{\mathrm{UNK},\mathrm{CON}\} \mapsto \{\pm I_2\}$ and $\{\mathrm{FAL},
-\mathrm{TRU}\} \mapsto \{+Z_1, -Z_1\}$, and satisfies exact \textbf{$\chi_\sigma$-corrected
-Walsh equivariance} across all $g \in V_4$ and $u \in \mathrm{D4}$:
+Every multiplicative meet-homomorphism $(\mathrm{D4},\wedge_k)\to D_8$
+is constant with value $+I_2$.
+\item The map $u\mapsto R_u$ identifies $(\mathrm{D4},\oplus)$ with
+$\{\pm I_2,\pm Z_1\}$. It sends $\mathrm{UNK},\mathrm{CON}$ to
+$+I_2,-I_2$ and $\mathrm{FAL},\mathrm{TRU}$ to $+Z_1,-Z_1$,
+respectively. For $g\in V_4$ and $u\in\mathrm{D4}$,
 \[
-  R_{g \cdot u} = (-1)^{y(g)} \rho_{\mathrm{WC}}(g)\, R_u\, \rho_{\mathrm{WC}}(g)^\top
-  \qquad \big(y(g) = \chi_\sigma(g)\big).
+ R_{g\cdot u}=(-1)^{y(g)}\rho_{\WC}(g)R_u\rho_{\WC}(g)^\top,
+ \qquad y(g)=\chi_\sigma(g).
 \]
-\item Hadamard conjugation exchanges rail swap and polarity reflection:
-$H_2 X_1 H_2^\top = Z_1$ and $H_2 Z_1 H_2^\top = X_1$.
+\item $H_2X_1H_2^\top=Z_1$ and $H_2Z_1H_2^\top=X_1$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) In the finite group $D_8$, $M^2 = M \implies M = +I_2$, so $\varphi(u)^2 =
-\varphi(u \wedge_k u) = \varphi(u)$ forces $\varphi(u) = +I_2$.
-(2)--(3) For $g = P$ ($y=0$), $X_1 R_u X_1^\top = \operatorname{diag}((-1)^{u_-},
-(-1)^{u_+}) = R_{P(u)}$; for $g = \sigma$ ($y=1$), $Z_1 R_u Z_1^\top = R_u = -R_{\sigma(u)}$,
-so $(-1)^{y(\sigma)} Z_1 R_u Z_1^\top = R_{\sigma(u)}$; $g = \sigma P$ composes both.
-Finally $\tilde{H}_2 X_1 \tilde{H}_2 = 2Z_1$ and $\tilde{H}_2 Z_1 \tilde{H}_2 = 2X_1$.
+A diagonal entry of an idempotent is zero or one. Bitwise multiplication,
+inclusion--exclusion, complementation and exchange of entries give the
+five projector identities. In a group $M^2=M$ implies $M=I_2$ after
+multiplication by $M^{-1}$. Each image of a meet-homomorphism is idempotent.
+
+The diagonal entries of $R_u$ are $(-1)^{u_+},(-1)^{u_-}$. This gives
+the four stated images and changes bitwise addition into multiplication.
+Conjugation by $X_1$ exchanges the signs. Conjugation by $Z_1$ fixes
+both signs, while complementing $u$ reverses both. Hence the formula
+holds for $P,\sigma$ and their product, as conjugations are insensitive
+to scalar signs. Finally $\tilde H_2 X_1\tilde H_2=2Z_1$ and
+$\tilde H_2 Z_1\tilde H_2=2X_1$ by matrix multiplication.
 \end{proof}
 
-\begin{theorem}[$D_8$ factor-set realization and $2$-vs-$4$ DoF completeness]
+\begin{theorem}[Factor set and completeness on the matrix plane]
 \label{thm:d8bridge}
+The projective section gives a full matrix basis.
 \begin{enumerate}
-\item For all $g, h \in V_4$, $\rho_{\mathrm{WC}}(g)\rho_{\mathrm{WC}}(h) =
-(-1)^{c_{\mathrm{WC}}(g,h)}\rho_{\mathrm{WC}}(gh)$, so $D_8 = \{\pm\rho_{\mathrm{WC}}(g)\}$
-has center strictly $\{\pm I_2\}$ and cyclic squares $(+I_2, +I_2, -I_2)$, realizing
-$c_{\mathrm{WC}}$ of Theorem~\ref{thm:allm}.
-\item Any linear $V_4$-representation by commuting symmetric $2 \times 2$ matrices
-(such as $(P,\sigma) \mapsto (X_1, -I_2)$) spans at most $2$ dimensions ($\{aI_2 + bX_1\}$,
-missing $Z_1$ and $X_1 Z_1$), whereas the four unscaled carriers $\Gamma_g :=
-\tilde{H}_2 \rho_{\mathrm{WC}}(g)$ ($g \in V_4$) have entries in $\{\pm 1\}$, satisfy
-$\langle\Gamma_g, \Gamma_h\rangle_F = 4\delta_{g,h}$, and reconstruct every
-$M \in \Mat_2(\ZZ)$ via $\sum_{g \in V_4} \langle\Gamma_g, M\rangle_F \Gamma_g = 4M$.
+\item For $g,h\in V_4$,
+$\rho_{\WC}(g)\rho_{\WC}(h)=(-1)^{c_{\WC}(g,h)}\rho_{\WC}(gh)$.
+The signed matrices form $D_8$, with center $\{\pm I_2\}$ and squares
+$(+I_2,+I_2,-I_2)$ over $(P,\sigma,\sigma P)$.
+\item A linear representation of $V_4$ by commuting real symmetric
+two-by-two matrices has span of dimension at most two.
+The four matrices $\Gamma_g=\tilde H_2\rho_{\WC}(g)$ have entries in
+$\{\pm1\}$ and satisfy
+\[
+ \langle\Gamma_g,\Gamma_h\rangle_F=4\delta_{gh},\qquad
+ \sum_{g\in V_4}\langle\Gamma_g,M\rangle_F\Gamma_g=4M
+ \quad(M\in\Mat_2(\ZZ)).
+\]
+In particular they span $\Mat_2(\RR)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) $Z_1 X_1 = -X_1 Z_1$ produces $(-1)^{y_1 x_2} = (-1)^{c_{\mathrm{WC}}(g,h)}$.
-(2) Expanding $\Gamma_1 = \bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$,
-$\Gamma_P = \bigl(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\bigr)$,
-$\Gamma_\sigma = \bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$, and
-$\Gamma_{\sigma P} = \bigl(\begin{smallmatrix}1&-1\\-1&-1\end{smallmatrix}\bigr)$ gives
-$\langle\Gamma_g, \Gamma_h\rangle_F = 4\delta_{g,h}$ and $\sum_{g \in V_4}
-\langle\Gamma_g, M\rangle_F \Gamma_g = 4M$.
+Commuting $Z_1^{y(g)}$ past $X_1^{x(h)}$ contributes $(-1)^{y(g)x(h)}$.
+The signed representatives are eight distinct matrices. $X_1Z_1$ has
+order four, and conjugation by $X_1$ inverts it. A signed representative
+commutes with both $X_1$ and $Z_1$ precisely when $x=y=0$.
+This proves (i), including the squares. For (ii), commuting real
+symmetric matrices have a common orthonormal eigenbasis. In the example
+$(P,\sigma)\mapsto(X_1,-I_2)$ their span consists of the matrices
+$aI_2+bX_1$ and excludes $Z_1,X_1Z_1$. In the order $1,P,\sigma,\sigma P$
+the four unscaled carriers are
+\[
+ \begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ \begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad
+ \begin{pmatrix}1&-1\\1&1\end{pmatrix},\quad
+ \begin{pmatrix}1&-1\\-1&-1\end{pmatrix}.
+\]
+Their entrywise inner products give the asserted Gram matrix. Division
+by two gives an orthonormal basis of the four-dimensional real matrix
+space. Expansion in this basis proves the reconstruction identity,
+including its integral specialization.
 \end{proof}
 
-\begin{remark}[Compatibility with {\cite[Theorem~7.1]{sibling}}]
+\begin{remark}[Degree of the correspondence]
 \label{rem:compat}
-\cite[Theorem~7.1]{sibling} rules out a degree-one homology bridge on the persistent
-class $e_m$ ($\delta_m(e_m) = 0$), whereas Theorems~\ref{thm:allm} and \ref{thm:d8bridge}
-send the transient class $d_m$ via $\delta_m$ into \emph{degree-two group cohomology}
-$\delta_m(d_m) = [c_{\mathrm{WC}}] \in H^2(V_4;\FF)$ to classify $D_8$.
+The obstruction in Yang's degree-one comparison concerns a persistent
+class under axioms A--F \cite[Theorem~7.1]{sibling}. Here the transient
+$d_m$ enters the operator construction only through its image
+$\delta_m(d_m)\in H^2(V_4;\FF)$. This degree shift accounts for the
+compatibility of Theorems~\ref{thm:allm} and~\ref{thm:d8bridge} with
+that obstruction.
 \end{remark}
 
-\section{The \texorpdfstring{All-$q$}{All-q} Atlas, Affine Coset FWHT Recovery, and \texorpdfstring{$\beta$}{beta}-First Optimality}
+\FloatBarrier
+\section{Operator coordinates and affine erasures}
 \label{sec:allq}
 
-For $q \geq 0$, write $V_4^q \cong (\FF^q)^2$ with $u = (\alpha, \beta)$, inner product
-$\langle\alpha,\beta\rangle_2 = \bigoplus_{j=1}^q \alpha_j \beta_j$, factor set
-$c_{\mathrm{WC},q}((\alpha_1,\beta_1),(\alpha_2,\beta_2)) := \langle\beta_1,\alpha_2\rangle_2$,
-and symplectic form $\Omega_q((\alpha_1,\beta_1),(\alpha_2,\beta_2)) :=
-\langle\beta_1,\alpha_2\rangle_2 \oplus \langle\beta_2,\alpha_1\rangle_2$.
+\subsection{The tensor-power basis}
+Let $q\ge0$, $V=\FF^q$ and $m=2^q$. We identify $V_4^q$ with $V^2$
+and use the binary dot product $\ddotb{\alpha}{\beta}=\bigoplus_j\alpha_j\beta_j$.
+For $u_i=(\alpha_i,\beta_i)$ put
+\[
+ c_{\WC,q}(u_1,u_2)=\ddotb{\beta_1}{\alpha_2},\qquad
+ \Omega_q(u_1,u_2)=\ddotb{\beta_1}{\alpha_2}\oplus\ddotb{\beta_2}{\alpha_1}.
+\]
 
-\begin{theorem}[All-$q$ extraspecial $2_+^{1+2q} = D_8^{\circ q}$ structure]
+\begin{theorem}[The signed Weyl group]
 \label{thm:extra}
-For every $q \geq 0$, $c_{\mathrm{WC},q} \in Z^2(V_4^q;\FF)$ defines an associative
-group $D_8^{\circ q} = \FF \times_{c_{\mathrm{WC},q}} (\FF^q)^2$ with identity
-$(0,0,0)$, squaring law $(s,\alpha,\beta)^2 = (\langle\alpha,\beta\rangle_2, 0, 0)$,
-non-degenerate form $\Omega_q$, and center strictly $\{(0,0,0),(1,0,0)\} \cong \{\pm I\}$.
+For every $q\ge0$, $c_{\WC,q}$ is a cocycle. The group
+$\FF\times_{c_{\WC,q}}V^2$ has order $2^{1+2q}$, identity $(0,0,0)$,
+square $(s,\alpha,\beta)^2=(\ddotb{\alpha}{\beta},0,0)$ and nondegenerate
+commutator form $\Omega_q$. Its center is $\{(0,0,0),(1,0,0)\}\cong\{\pm I\}$.
+For $q\ge1$ it is the extraspecial central product $D_8^{\circ q}$ of
+plus type $2_+^{1+2q}$. At $q=0$ the group is $C_2$.
 \end{theorem}
 
 \begin{proof}
-Bilinearity of $\langle\cdot,\cdot\rangle_2$ gives $\delta^2 c_{\mathrm{WC},q} = 0$,
-and testing $v = (e_j,0), (0,e_j)$ in $\Omega_q(u,v) = 0$ forces $\beta = \alpha = 0$.
+Bilinearity gives $c(u,v)+c(u+v,w)=c(v,w)+c(u,v+w)$, where $c=c_{\WC,q}$.
+Hence $(s,u)(t,v)=(s+t+c(u,v),u+v)$ is associative, with the stated
+identity and square. The fourth power is the identity, so inverses exist.
+Reversing the factors gives commutator $\Omega_q(u,v)$. Pairing $u$ with
+$(e_j,0)$ and $(0,e_j)$ detects $\beta_j$ and $\alpha_j$, respectively,
+so the radical is zero. This proves the center formula, also for $q=0$.
+Within each nonempty coordinate pair the two standard lifts are
+involutions whose product squares to the central sign. They generate
+a copy of $D_8$. Distinct coordinate copies commute, share precisely
+that sign, and generate the whole group. Their central product has
+order $8^q/2^{q-1}=2^{1+2q}$, proving the plus-type description.
 \end{proof}
 
-Let $m = 2^q$, $r = 2^p$, $D = mr$, $\Gamma_{\alpha,\beta} := H_m X_\alpha Z_\beta$,
-$\tilde{\Gamma}_{\alpha,\beta}(a,b) := (-1)^{\langle a, b\oplus\alpha\rangle_2 \oplus
-\langle b,\beta\rangle_2}$, $\mathcal{E}_k(P_k) := m^{-1/2}\Gamma_k \otimes
-(H_r P_k H_r^\top)$, and $\mathcal{D}_k(W) := H_r^\top(m^{-1/2}\sum_{a,b}
-(\Gamma_k)_{a,b} W_{[a,b]})H_r$.
+Let $p\ge0$, $r=2^p$ and $D=mr$. For a power of two $n$ write $H_n$
+for the normalized Walsh matrix, $(H_n)_{ij}=n^{-1/2}(-1)^{\ddotb{i}{j}}$.
+On the coordinate basis of $\RR^m$ define $X_\alpha e_b=e_{b\oplus\alpha}$
+and $Z_\beta e_b=(-1)^{\ddotb{b}{\beta}}e_b$. For $k=(\alpha,\beta)$ set
+\[
+ \Gamma_k=H_m X_\alpha Z_\beta,\qquad
+ \tilde\Gamma_k(a,b)=\sqrt m\,\Gamma_k(a,b)
+     =(-1)^{\ddotb{a}{b\oplus\alpha}\oplus\ddotb{b}{\beta}}.
+\]
+These are the normalized and sign-valued carriers, respectively. The
+sign-valued convention was used for $\Gamma_g$ in Section~\ref{sec:substrate}.
+Partition a $D\times D$ matrix $W$ into $m^2$ tiles $W_{[a,b]}$ of size $r$.
+The synthesis and analysis maps for slot $k$ are
+\[
+ \Enc_k(P)=m^{-1/2}\Gamma_k\otimes(H_r P H_r^\top),\qquad
+ \Dec_k(W)=H_r^\top\left(m^{-1/2}\sum_{a,b}\Gamma_k(a,b)W_{[a,b]}\right)H_r .
+\]
+Write $\Phi((P_k)_k)=\sum_k\Enc_k(P_k)$ and $\Phi_S$ for its restriction
+to an active slot set $S$. All inner products on matrix spaces are Frobenius.
 
 \begin{lemma}[Character orthogonality]
 \label{lem:charsum}
-For every $q \geq 0$ and $w \in \FF^q$, $\sum_{x \in \FF^q} (-1)^{\langle x,w\rangle_2}
-= 2^q \delta_{w,0}$.
+For $q\ge0$ and $w\in\FF^q$,
+$\sum_{x\in\FF^q}(-1)^{\ddotb{x}{w}}=2^q\delta_{w,0}$.
 \end{lemma}
 
 \begin{proof}
-Induction on $q$ via $(1 + (-1)^{w_0})\sum_{x' \in \FF^q}(-1)^{\langle x',w'\rangle_2}$.
+The sum factors as $\prod_{j=1}^q(1+(-1)^{w_j})$. The product is $2^q$
+if every coordinate vanishes and is zero otherwise. The empty product is one.
 \end{proof}
 
-\begin{theorem}[All-$q$ MUOFI biorthogonality, entrywise flatness, and DoF conservation]
+\begin{theorem}[Operator-fiber isometry and entrywise flatness]
 \label{thm:muofi}
-For all $q, p \geq 0$ ($m = 2^q$, $r = 2^p$, $D = mr$):
+For $q,p\ge0$, the preceding maps have the following properties.
 \begin{enumerate}
-\item $\tilde{\Gamma}_{\alpha,\beta}^\top \tilde{\Gamma}_{\alpha,\beta} = 2^q I_{2^q}$
-and $\sum_{a,b \in \FF^q}\tilde{\Gamma}_{\alpha_1,\beta_1}(a,b)
-\tilde{\Gamma}_{\alpha_2,\beta_2}(a,b) = 4^q \delta_{\alpha_1,\alpha_2}
-\delta_{\beta_1,\beta_2}$. Thus $\mathcal{D}_j(\mathcal{E}_k(P_k)) = \delta_{jk} P_k$
-and $\kappa(\Phi) = 1$ up to $K = 4^q$ ($4^q r^2 = D^2$). Whereas any representation of
-$V_4^q$ on $\RR^{2^q}$ by commuting symmetric matrices simultaneously diagonalizes into
-at most $2^q < 4^q$ dimensions ($q \geq 1$), the twisted group algebra
-$\RR^{(-1)^{c_{\mathrm{WC},q}}}[V_4^q] \cong \Mat_{2^q}(\RR)$ saturates all $4^q$ modes.
-\item Every canonical basis matrix $B_{k,u,v} = \mathcal{E}_k(e_u e_v^\top)$ (and any
-entry-permuted image) satisfies $|(B_{k,u,v})_{I,J}|^2 = 1/D^2$, attaining optimal
-mutual-unbiasedness entrywise flatness relative to the synaptic coordinate basis (cf.\
-\cite{welch}).
-\item Any linear map $\Psi : \RR^M \to \RR^{D \times D}$ with $M > D^2$ has
-$\dim\ker(\Psi) \geq M - D^2 \geq 1$.
+\item $\tilde\Gamma_k^\top\tilde\Gamma_k=2^q I_m$ and
+$\sum_{a,b}\tilde\Gamma_j(a,b)\tilde\Gamma_k(a,b)=4^q\delta_{jk}$,
+where $\delta_{jk}=\delta_{\alpha_j,\alpha_k}\delta_{\beta_j,\beta_k}$.
+Thus $\Dec_j\Enc_k(P)=\delta_{jk}P$, $\kappa(\Phi_S)=1$ for $1\le |S|\le4^q$,
+and $4^q r^2=D^2$. The signed group algebra satisfies
+\[
+ \RR^{(-1)^{c_{\WC,q}}}[V_4^q]\cong\Mat_m(\RR).
+\]
+For $q\ge1$, a representation on $\RR^m$ by commuting symmetric
+matrices has span of dimension at most $2^q<4^q$.
+\item Every canonical carrier $B_{k,u,v}=\Enc_k(e_u e_v^\top)$ has
+$|(B_{k,u,v})_{I,J}|^2=1/D^2$, also after any permutation of entries.
+This is the smallest possible maximum squared entry of a unit
+Frobenius-norm matrix \cite{welch}.
+\item If $\Psi:\RR^M\to\RR^{D\times D}$ is linear and $M>D^2$, then
+$\dim\ker\Psi\ge M-D^2\ge1$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Summing $(-1)^{\langle a,\alpha_1\oplus\alpha_2\rangle_2 \oplus \langle b,\beta_1\oplus
-\beta_2\rangle_2}$ over $a, b$ via Lemma~\ref{lem:charsum} gives $4^q \delta_{\alpha_1,
-\alpha_2}\delta_{\beta_1,\beta_2}$; commuting symmetric matrices on $\RR^{2^q}$ share an
-eigenbasis of size $2^q$; entry modulus is $(mr)^{-1} = D^{-1}$; (3) is rank-nullity.
+The matrices $H_m,X_\alpha,Z_\beta$ are orthogonal by
+Lemma~\ref{lem:charsum} and the definitions. This gives the column Gram
+of $\tilde\Gamma_k$. In the product of two sign entries the two copies
+of $\ddotb{a}{b}$ cancel. Summing the remaining character over $a,b$
+gives $4^q\delta_{jk}$ by the same lemma. The factors $m^{-1/2}$
+and the orthogonality of $H_r$ now give $\Dec_j\Enc_k=\delta_{jk}I$. The map $\Dec_j$ is the Frobenius adjoint of $\Enc_j$. Thus $\Phi_S$ is an isometry.
+The assignment $[u]\mapsto X_\alpha Z_\beta$ respects twisted
+multiplication, since commuting $Z_\beta$ past $X_{\alpha'}$ contributes
+$(-1)^{\ddotb{\beta}{\alpha'}}$. Left multiplication by $H_m$ preserves
+linear independence, so these $m^2$ images form a basis of $\Mat_m(\RR)$.
+The ordinary group algebra $\RR[V_4^q]\cong\RR^{4^q}$ diagonalizes by
+characters. A commuting symmetric representation on $\RR^m$ has a
+common eigenbasis and hence span of dimension at most $m$.
+
+Each entry of $m^{-1/2}\Gamma_k$ has modulus $1/m$, and each entry of
+$H_r e_u e_v^\top H_r^\top$ has modulus $1/r$. Their product is $1/D$.
+The squared entries of a unit vector in this matrix space sum to one,
+so their maximum is at least $1/D^2$. This proves (ii), and
+rank--nullity proves (iii).
 \end{proof}
 
-\begin{remark}[Contrast with HRR/FHRR]
+The bases $\{B_{k,u,v}\}$ and $\{e_I e_J^\top\}$ are therefore mutually
+unbiased in the real Frobenius space. We call the synthesis and
+analysis pair the \emph{mutually unbiased operator-fiber isometry} (MUOFI).
+
+\begin{remark}[Comparison with holographic reduced representations]
 \label{rem:hrr}
-Classical HRR and FHRR \cite{plate} incur expected crosstalk $K - 1 \geq 1$ for
-$K \geq 2$, whereas Theorem~\ref{thm:muofi} achieves exact zero crosstalk up to $K = 4^q$.
+In holographic reduced representations and their Fourier variants
+\cite{plate}, the conventional $K-1$ interference estimate concerns
+mean squared readout error. If unbinding recovers the target exactly
+in isolation and the other $K-1$ contributions are centered, pairwise
+uncorrelated and of unit mean squared norm, expanding the squared norm
+gives $\mathbb E\|\hat p_1-p_1\|_2^2=K-1\ge1$ for $K\ge2$.
+Theorem~\ref{thm:muofi} establishes vanishing inter-channel inner
+products for every payload up to $K=4^q$.
 \end{remark}
 
-\begin{theorem}[Universal all-$q$ subgroup strip obstruction]
+\subsection{Strip localization and Graeco-Latin interleaving}
+\begin{theorem}[Subgroup strip obstruction]
 \label{thm:stripobs}
-For every $q \geq 1$ and $\alpha, a, b \in \FF^q$,
-$\sum_{\beta \in \FF^q}\tilde{\Gamma}_{\alpha,\beta}(a,b) = (-1)^{\langle a,\alpha\rangle_2}
-2^q \delta_{b,0}$ and $\sum_{\alpha \in \FF^q}\tilde{\Gamma}_{\alpha,0}(a,b) =
-2^q \delta_{a,0}$, causing rank collapse under $1/2^q$ strip erasures on uninterleaved cosets.
+For $q\ge1$ and $\alpha,a,b\in V$,
+\[
+ \sum_{\beta\in V}\tilde\Gamma_{\alpha,\beta}(a,b)
+     =(-1)^{\ddotb{a}{\alpha}}2^q\delta_{b,0},\qquad
+ \sum_{\alpha\in V}\tilde\Gamma_{\alpha,0}(a,b)=2^q\delta_{a,0}.
+\]
+Thus a strip of relative size $2^{-q}$ can support a nonzero combination
+of uninterleaved carriers.
 \end{theorem}
 
 \begin{proof}
-Direct application of Lemma~\ref{lem:charsum} in $\beta$ and in $c = b \oplus \alpha$.
+In the first sum the $\beta$-character vanishes upon summation unless
+$b=0$, in which case the common factor is $(-1)^{\ddotb{a}{\alpha}}$.
+In the second let $c=b\oplus\alpha$ and apply Lemma~\ref{lem:charsum}
+to $\sum_c(-1)^{\ddotb{a}{c}}$. Erasing the indicated strip annihilates
+the corresponding sum of distinct basis elements.
 \end{proof}
 
-Decomposing $q \geq 2$ into $2$-bit and $3$-bit blocks defines $T_q \in
-\operatorname{GL}_q(\FF)$, $S_q := (I \oplus T_q)^{-1}$, and $\pi_{\mathrm{GL},q}(a,b)
-:= (a \oplus b, a \oplus T_q(b))$ with inverse $\pi_{\mathrm{GL},q}^{-1}(p,r) =
-(p \oplus S_q(p \oplus r), S_q(p \oplus r))$.
+For $q\ge2$, decompose $V$ into two-bit blocks, with one final three-bit
+block if $q$ is odd. Define $T_q$ blockwise by
+\[
+ (b_0,b_1)\longmapsto(b_1,b_0\oplus b_1),\qquad
+ (b_0,b_1,b_2)\longmapsto(b_2,b_0\oplus b_2,b_1).
+\]
+These are multiplications by primitive elements in $\FFfour$ and
+$\mathbb F_8$, of orders three and seven, respectively (their
+polynomials are $z^2+z+1$ and $z^3+z+1$). Both $T_q$ and $I+T_q$ are
+invertible. With $S_q=(I+T_q)^{-1}$ define
+\[
+\begin{aligned}
+ \pi_{\GL,q}(a,b)&=(a\oplus b,a\oplus T_q b)=(p_0,r_0),\\
+ \pi_{\GL,q}^{-1}(p_0,r_0)&=(p_0\oplus S_q(p_0\oplus r_0),S_q(p_0\oplus r_0)).
+\end{aligned}
+\]
+Write $\Pi_{\GL,q}$ for this permutation of whole tiles, and
+$\mathcal R_\Omega$ for restriction to surviving positions $\Omega$.
+A readout from an erased array extends the observations by zero on
+the erased coordinates before applying the adjoint decoder.
 
-\begin{theorem}[All-$q$ Graeco-Latin transversals and Tier-1 Parseval strip recovery]
+\begin{theorem}[Graeco-Latin transversals and strip recovery]
 \label{thm:allqgl}
-For every $q \geq 2$, $\pi_{\mathrm{GL},q}$ and $\pi_{\mathrm{GL},q}^{-1}$ are mutual
-inverses on $(\FF^q)^2$, every physical row strip $\{p=c\}$ and column strip $\{r=c\}$
-is an exact Graeco-Latin transversal, and on $S_{\mathrm{iso},q} = \FF^q \times \{0\}$
-the surviving tiles satisfy $G_{\Omega,S_{\mathrm{iso},q}} = \frac{2^q - 1}{2^q} I_{2^q}$
-($\kappa = 1$), with exact reconstruction $\hat{P}_k = \frac{2^q}{2^q - 1}
-\mathcal{D}_k(\Pi_{\mathrm{GL},q}^{-1}(W_{\mathrm{surv}}))$.
+For $q\ge2$ the two maps above are mutual inverses. Each physical
+row $\{p_0=c\}$ and column $\{r_0=c\}$ meets each logical row and
+each logical column once. For $S_{\iso,q}=V\times\{0\}$, erasing any
+one such strip leaves $(2^q-1)2^q$ tiles. The normalized slot Gram
+and exact recovery formula are
+\[
+ G_{\Omega,S_{\iso,q}}=\frac{2^q-1}{2^q}I_{2^q},\qquad
+ \hat P_k=\frac{2^q}{2^q-1}\Dec_k(\Pi_{\GL,q}^{-1}W_{\rm surv}).
+\]
+In particular $\kappa=1$.
 \end{theorem}
 
 \begin{proof}
-Both $b \mapsto c \oplus b$ and $b \mapsto c \oplus T_q(b)$ are bijections of $\FF^q$,
-giving erased Gram $2^q I_{2^q}$ and surviving Gram $(4^q - 2^q)I_{2^q}$.
+Adding the output coordinates gives $(I+T_q)b$ and then $a=p_0\oplus b$.
+This gives a unique preimage for each output. On either strip, $b$ is
+free and $a$ runs through $V$ as $b\oplus c$ or $T_q b\oplus c$.
+For $j=(\alpha,0),k=(\alpha',0)$ the entry product on the strip is
+$(-1)^{\ddotb{a}{\alpha\oplus\alpha'}}$. Its sum is $m\delta_{jk}$.
+Subtracting from the intact sign Gram $m^2 I$ and dividing by $m^2$
+gives the displayed Gram. The internal tile transform is orthogonal,
+so applying the adjoint and dividing by the scalar recovers each tile.
 \end{proof}
 
-\begin{theorem}[All-$q$ affine erasure coset Gram and FWHT recovery]
+\subsection{Affine erasures and the order of activation}
+On $V^2$ we use the sum of the two coordinate dot products. Unless
+specified otherwise, $G$ denotes the normalized Gram matrix of the
+surviving slot columns. We take $\kappa$ to be the ratio of the
+largest to the smallest singular value of the restricted synthesis
+map, with value $\infty$ for a noninjective restriction.
+
+\begin{theorem}[Affine coset Gram matrix and scalar recovery]
 \label{thm:affinefwht}
+Let $q\ge0$ and let $E=t\oplus L\subseteq V^2$ be an affine erasure.
 \begin{enumerate}
-\item For every $q \geq 0$, the quadratic chirp $(-1)^{\langle a,b\rangle_2}$ cancels in
-pairwise products:
+\item For any two slots $j,k$,
 \[
-  \tilde{\Gamma}_{\alpha_1,\beta_1}(a,b)\,\tilde{\Gamma}_{\alpha_2,\beta_2}(a,b)
-  = (-1)^{\langle (a,b),\, (\alpha_1\oplus\alpha_2, \beta_1\oplus\beta_2)\rangle_2}.
+ \tilde\Gamma_j(a,b)\tilde\Gamma_k(a,b)=(-1)^{\ddotb{(a,b)}{j\oplus k}}.
 \]
-For any $d$-dimensional affine erasure $E = \{t \oplus \varphi(u) : u \in \FF^d\}
-\subseteq (\FF^q)^2$ (injective linear $\varphi : \FF^d \to (\FF^q)^2$ with adjoint
-syndrome map $\psi : (\FF^q)^2 \to \FF^d$ satisfying $\langle\varphi(u),w\rangle_2 =
-\langle u,\psi(w)\rangle_2$ and $H = \ker(\psi) = \im(\varphi)^\perp$ of size
-$h = 2^{2q-d}$), the erased Gram matrix is
+Write $L=\im\varphi$ for an injective linear map $\varphi:\FF^d\to V^2$.
+Its adjoint $\psi$ satisfies $\ddotb{\varphi(u)}{w}=\ddotb{u}{\psi(w)}$.
+Then $H=L^\perp=\ker\psi$, $h=|H|=2^{2q-d}$, and the unnormalized
+erased Gram is
 \[
-  E_{t \oplus \im(\varphi)}(j, k) =
-  \begin{cases}
-    (-1)^{\langle t, j \oplus k\rangle_2}\, 2^d & \text{if } \psi(j) = \psi(k),\\
-    0 & \text{otherwise,}
-  \end{cases}
+ E_{t\oplus L}(j,k)=
+ \begin{cases}
+  2^d(-1)^{\ddotb{t}{j\oplus k}},&\psi(j)=\psi(k),\\
+  0,&\psi(j)\ne\psi(k).
+ \end{cases}
 \]
-partitioning all $4^q$ slots into $2^d$ orthogonal $H$-cosets $C_\gamma = \psi^{-1}(\gamma)$
-of size $h = 2^{2q-d}$ (for $2^q$-tile row-graphs $\{(L(b)\oplus c, b)\}$, $d = q$,
-$h = 2^q$, and $\psi(\alpha,\beta) = L^\top(\alpha) \oplus \beta$; for $4^{q-1}$-tile
-MSB quadrants, $d = 2q - 2$ and $h = 4$).
-\item On each $H$-coset $C_\gamma$ of modulus $h = 2^{2q-d}$ with gauge signs
-$v_i = (-1)^{\langle t, j_i\rangle_2}$, restricting the normalized block $h G_C = h I - J$
-(unscaled $4^q I - 2^d J$) to $s$ active slots gives $b_i = h x_i - v_i M$ where
-$M = \sum_{r=1}^s v_r x_r$ and $\sum_{r=1}^s v_r b_r = (h - s)M$. Whenever
-$1 \leq s \leq h - 1$, every active slot is recovered in $O(s)$ additions without matrix
-inversion via
+The $4^q$ slots thus split into $2^d$ mutually orthogonal blocks
+$C_\gamma=\psi^{-1}(\gamma)$, each of size $h$. For a row graph
+$a=L_0 b\oplus c$, $d=q$, $h=2^q$, and
+$\psi(\alpha,\beta)=L_0^\top\alpha\oplus\beta$. For a most-significant-bit
+(MSB) quadrant, $d=2q-2$ and $h=4$.
+\item In a nonempty block with $s$ active slots put
+$v_i=(-1)^{\ddotb{t}{j_i}}$ and $J=vv^\top$. Then $hG_C=hI_s-J$,
+or $4^q I_s-2^dJ$ in the unnormalized Gram. For coefficients $x_i$ let
+$b_i=h x_i-v_i M$ with $M=\sum_{i=1}^s v_i x_i$. If $s<h$,
 \[
-  x_i = \frac{1}{h}\left(b_i + \frac{v_i \sum_{r=1}^s v_r b_r}{h - s}\right)
-  \qquad \left(\text{equivalently } x_i = \frac{1}{4^q}\left(y_i +
-  \frac{v_i \sum_{r=1}^s v_r y_r}{h - s}\right) \text{ for } y_i = 2^d b_i\right),
+\begin{aligned}
+ \sum_{r=1}^s v_r b_r&=(h-s)M,\\
+ x_i&=\frac1h\left(b_i+\frac{v_i\sum_r v_r b_r}{h-s}\right)
+     =\frac1{4^q}\left(y_i+\frac{v_i\sum_r v_r y_r}{h-s}\right),
+ \qquad y_i=2^d b_i .
+\end{aligned}
 \]
-with block condition number $\sqrt{h/(h - s)}$, whereas a full coset $s = h$ has exact
-$1$-dimensional kernel $x_i = v_i$.
+The correction costs $O(s)$ arithmetic operations per scalar fiber.
+The reciprocal smallest singular value is $\sqrt{h/(h-s)}$. The block
+condition number equals this quantity for $s\ge2$ and equals one for
+$s=1<h$. At $s=h$ the kernel is the line spanned by $v$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Expanding $\langle t \oplus \varphi(u), j \oplus k\rangle_2 = \langle t, j \oplus
-k\rangle_2 \oplus \langle u, \psi(j) \oplus \psi(k)\rangle_2$ and summing over $u \in
-\FF^d$ via Lemma~\ref{lem:charsum} isolates $\psi(j) = \psi(k)$.
-(2) Summing $v_i b_i = h v_i x_i - v_i^2 M$ over $i = 1,\dots,s$ gives $\sum_{r=1}^s
-v_r b_r = (h - s)M$; substituting $M$ into $h x_i = b_i + v_i M$ yields $(h - s)b_i +
-v_i \sum_{r=1}^s v_r b_r = h(h - s)x_i$, while at $s = h$ and $x_i = v_i$, $M = h$ and
-$b_i = h v_i - v_i h = 0$.
+The sign in each carrier is the product of the common factor
+$(-1)^{\ddotb{a}{b}}$ and the character with frequency $j$.
+The common factor squares to one. Summing the product on $t\oplus L$
+leaves the factor $(-1)^{\ddotb{t}{j\oplus k}}$ times the sum over
+$u\in\FF^d$ of $(-1)^{\ddotb{u}{\psi(j)\oplus\psi(k)}}$.
+Lemma~\ref{lem:charsum} gives (i). The rank of $\psi$ is $d$, since
+$\varphi$ has rank $d$. For the graph use $\varphi(b)=(L_0b,b)$.
+An MSB quadrant fixes two independent bits of the physical coordinates,
+so its direction has codimension two under an invertible interleaver.
+
+Subtracting the erased Gram from the intact Gram $4^q I$ gives the
+stated block after division by $2^d$. Multiplying each equation
+$b_i=h x_i-v_iM$ by $v_i$ and summing proves the recovery identity,
+since $v_i^2=1$. Equivalently,
+$(h-s)b_i+v_i\sum_r v_r b_r=h(h-s)x_i$.
+One signed sum and one update per index suffice.
+After removal of the common chirp, the adjoint readouts are Walsh
+coefficients of the zero-extended array. A fast Walsh--Hadamard
+transform (FWHT) computes them before the block corrections.
+On $\langle v\rangle$, $G_C$ has eigenvalue $1-s/h$.
+On $v^\perp$, of dimension $s-1$, it has eigenvalue one. These
+multiplicities give the singular-value claims and the full-coset kernel.
 \end{proof}
 
-\begin{theorem}[Simultaneous all-$q$ $\beta$-first $J_q$-coset round-robin optimality]
+\begin{theorem}[Simultaneously optimal prefixes]
 \label{thm:betarr}
-For every $q \geq 2$:
+Let $q\ge2$. The following ordering works for every translated strip
+and every MSB quadrant of $\pi_{\GL,q}$.
 \begin{enumerate}
-\item Under $\pi_{\mathrm{GL},q}$, physical row strips $\{p=c\} = \{(b\oplus c, b)\}$
-have row-graph slope $L = I$ (singular cosets $\alpha \oplus \beta = \gamma$) and
-physical column strips $\{r=c\} = \{(T_q(b)\oplus c, b)\}$ have row-graph slope
-$L = T_q$ with $T_q^\top \in \operatorname{GL}_q(\FF)$ (singular cosets
-$T_q^\top(\alpha) \oplus \beta = \gamma$).
-\item Every $\beta$-fiber $F_\beta = \FF^q \times \{\beta\}$ intersects each of the
-$2^q$ row-strip cosets in a unique slot ($\alpha = \gamma \oplus \beta$) and each of the
-$2^q$ column-strip cosets in a unique slot ($\alpha = (T_q^\top)^{-1}(\gamma \oplus \beta)$).
-\item Let $e_q \in \FF^q$ be the MSB functional, $J_q := \langle e_q, T_q^\top(e_q)\rangle
-\leq \FF^q$ ($|J_q| = 4$), and $H_Q := \langle (e_q,e_q), (e_q, T_q^\top(e_q))\rangle
-\leq (\FF^q)^2$ ($|H_Q| = 4$). Then $H_Q$ is orthogonal to the $4^{q-1}$-tile MSB-quadrant
-subspace $L_Q = \{(a,b) : \langle p,e_q\rangle_2 = \langle r,e_q\rangle_2 = 0\}$,
-partitioning $(\FF^q)^2$ into $4^{q-1}$ quadrant cosets of size $4$. The
-\textbf{$\beta$-first $J_q$-coset round-robin bijection}
-$\mathrm{betaRoundRobin}_q : \FF^2 \times \FF^{q-2} \to \FF^q$ visits $\beta \in \FF^q$
-in \textbf{$4$ passes} $s \in \FF^2$ of $2^{q-2}$ coset representatives
-$\mathrm{rep} \in \FF^{q-2}$ of $\FF^q / J_q$ (sweeping all $\alpha \in \FF^q$ per
-$\beta$, i.e.\ $4^{q-1}$ slots per pass), and each $4^{q-1}$-slot pass hits every one of
-the $4^{q-1}$ $H_Q$-cosets in a \textbf{unique} pair $(\mathrm{rep}, \alpha)$.
-Consequently, a single fixed $\beta$-first prefix order simultaneously achieves:
-\begin{itemize}
-\item on all $2^{q+1}$ physical row and column strips: minimal max-coset occupancy
-$\lceil K/2^q\rceil$ and optimal $\kappa_{\mathrm{strip}}(K) =
-\sqrt{2^q / (2^q - \lceil K/2^q\rceil)}$ for all $1 \leq K \leq 4^q - 2^q$;
-\item on all $4$ physical MSB $\FF$-quadrants: minimal max-coset occupancy
-$\lceil K/4^{q-1}\rceil$ and optimal $\kappa_{\mathrm{quad}}(K) =
-\sqrt{4 / (4 - \lceil K/4^{q-1}\rceil)}$ for all $1 \leq K \leq 3 \cdot 4^{q-1} =
-\frac{3}{4}4^q$.
-\end{itemize}
+\item The row-strip graph $a=b\oplus c$ has syndrome
+$\alpha\oplus\beta=\gamma$. The column-strip graph $a=T_q b\oplus c$
+has syndrome $T_q^\top\alpha\oplus\beta=\gamma$.
+\item Each $\beta$-fiber $F_\beta=V\times\{\beta\}$ meets each coset
+of either strip partition once. Its unique $\alpha$ is
+$\gamma\oplus\beta$ or $(T_q^\top)^{-1}(\gamma\oplus\beta)$, respectively.
+\item Let $e_q$ represent the MSB functional and set
+\[
+ J_q=\langle e_q,T_q^\top e_q\rangle,\qquad
+ H_Q=\langle(e_q,e_q),(e_q,T_q^\top e_q)\rangle .
+\]
+Both spaces have order four. The subgroup $H_Q$ is the annihilator of
+$L_Q=\{(a,b):\ddotb{a\oplus b}{e_q}=\ddotb{a\oplus T_q b}{e_q}=0\}$.
+The ordering visits one $\beta$ from each coset of $J_q$ per pass
+and sweeps every $\alpha$ for that $\beta$. The bijection
+$\mathrm{betaRoundRobin}_q:\FF^2\times\FF^{q-2}\to V$ indexes the
+four passes. Each contains $2^{q-2}$ fibers or $4^{q-1}$ slots and
+meets each quadrant coset once.
+
+For every prefix of length $K$, the maximum occupancy is the minimum
+possible in both partitions. Write $t=\lceil K/N\rceil$, where
+$(N,h)=(2^q,2^q)$ for the $2^{q+1}$ strips and $(N,h)=(4^{q-1},4)$ for
+the four quadrants. Recovery is injective through $K=N(h-1)$, namely
+$4^q-2^q$ and $3\cdot4^{q-1}=(3/4)4^q$ respectively. For $1\le K\le N(h-1)$
+the optimal condition number and inverse norm are
+\[
+ \kappa(K)=
+ \begin{cases}1,&t=1,\\ \sqrt{h/(h-t)},&2\le t<h,\end{cases}
+ \qquad
+ \|(\mathcal R_\Omega\Pi_{\GL,q}\Phi_S)^\dagger\|_2
+   =\sqrt{h/(h-t)} .
+\]
+Here $\dagger$ denotes the Moore--Penrose inverse.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1)--(2) Along $p = a \oplus b = c$, $a = b \oplus c$ ($L = I$); along $r = a \oplus
-T_q(b) = c$, $a = T_q(b) \oplus c$ ($L = T_q$); since $I$ and $T_q^\top$ are bijections
-of $\FF^q$, fixing $\beta$ determines $\alpha$ uniquely in $\alpha \oplus \beta = \gamma$
-and $T_q^\top(\alpha) \oplus \beta = \gamma$.
-(3) On $L_Q$, $\langle a \oplus b, e_q\rangle_2 = \langle a \oplus T_q(b), e_q\rangle_2 =
-0$ implies $\langle a, e_q\rangle_2 = \langle b, e_q\rangle_2 = \langle b,
-T_q^\top(e_q)\rangle_2$, so $H_Q \perp L_Q$. Since $\mathrm{betaRoundRobin}_q(s_1,
-\mathrm{rep}_1) \oplus \mathrm{betaRoundRobin}_q(s_2, \mathrm{rep}_2) \in J_q \iff
-\mathrm{rep}_1 = \mathrm{rep}_2$, within any pass $s \in \FF^2$ the projection $H_Q \to
-J_q$ is bijective and uniquely pins $\mathrm{rep}$, $t \in \FF^2$, and $\alpha$, keeping
-all $4^{q-1}$ quadrant cosets balanced within $1$ at every prefix $K$; Theorem~\ref{thm:affinefwht}(2)
-then gives $\kappa_{\mathrm{strip}}(K)$ ($h = 2^q$) and $\kappa_{\mathrm{quad}}(K)$
-($h = 4$).
+Solving the physical row and column equations gives the two graphs.
+The graph computation of Theorem~\ref{thm:affinefwht} gives their
+syndromes. Since $I$ and $T_q^\top$ are invertible, a choice of $\beta$
+and $\gamma$ gives exactly the $\alpha$ in (ii). During any complete
+fiber each strip coset receives one slot. A partial fiber visits
+distinct cosets.
+
+The vectors $e_q,T_q^\top e_q$ are independent over $\FF$, since
+$T_q^\top$ and $I+T_q^\top$ are invertible. The two generators of
+$H_Q$ represent the two defining functionals of $L_Q$ and are
+independent. This gives $H_Q=L_Q^\perp$. Projection onto $\beta$
+is an isomorphism $H_Q\to J_q$. Choose representatives $r$ of $V/J_q$
+and enumerate the four elements $j_s$ of $J_q$. The map
+$(s,r)\mapsto r\oplus j_s$ is a bijection. On a fixed quadrant coset
+the four $\beta$-values run once through one coset of $J_q$. The
+choice of $s$ singles out one of them and its unique $\alpha$.
+Each pass therefore visits every quadrant coset once.
+
+In each partition the occupancies differ by at most one at every prefix.
+The pigeonhole principle gives $\max_C |C\cap S|\ge\lceil K/N\rceil$ for
+every $K$-slot set. If $t=1$, every occupied block is the same scalar
+$1-1/h$. For $2\le t<h$, a block of occupancy at least two supplies a
+unit eigenvalue and the smallest eigenvalue for the balanced prefix
+is $1-t/h$. Any less balanced choice can only decrease that minimum.
+For $K>N(h-1)$ some block is full. The spectral and threshold claims
+now follow from Theorem~\ref{thm:affinefwht}.
 \end{proof}
 
-\section{\texorpdfstring{$\FFfour$}{F4} Interleaving, \texorpdfstring{$\alpha/\beta$}{alpha/beta} Asymmetry, and All-12-Lesion MDS Recovery}
+\begin{clarification}[Singleton blocks]
+The earlier condition-number formulas
+$\sqrt{2^q/(2^q-\lceil K/2^q\rceil)}$ for strips and
+$\sqrt{4/(4-\lceil K/4^{q-1}\rceil)}$ for quadrants give the inverse
+norm throughout the stated ranges. They give the singular-value
+ratio once a block has at least two active slots. On a prefix with
+at most one slot per coset the surviving map is a scaled isometry,
+as in Theorem~\ref{thm:allqgl}.
+\end{clarification}
+
+\section{The four-by-four Graeco-Latin array}
 \label{sec:f4}
 
-At $m = 4$ ($q = 2$), identify $\{0,1,2,3\}$ with $\FFfour = \FF[\omega]/(\omega^2 +
-\omega + 1) = \{0, 1, \omega, \omega^2\}$ ($(\FFfour, +) \cong V_4$, $\omega^3 = 1$
-\cite{crss}).
+\subsection{Tile coordinates and the quadrant cosets}
+Set $m=4$ and identify $0,1,2,3$ with $0,1,\omega,\omega^2$ in
+$\FFfour=\FF[\omega]/(\omega^2+\omega+1)$. Thus $\omega^3=1$ and
+$(\FFfour,+)\cong V_4$ \cite{crss}. A slot $(\alpha,\beta)$ has integer
+label $4\alpha+\beta$ in this enumeration. In this section $(p,q)$
+denotes the physical tile address.
 
-\begin{definition}[$\FFfour$-affine Graeco-Latin block interleaver]
+\begin{definition}[Graeco-Latin tile interleaver]
 \label{def:pigl}
-For $m = 4$ and tile size $r \geq 1$ ($D = 4r$, using any orthogonal internal transform
-$U_r \in O(r)$ on $\RR^{r \times r}$, with $U_r = H_r$ when $r = 2^p$ for $1/D^2$
-entrywise flatness), set $(p, q) = \pi_{\mathrm{GL}}(a, b) := (a + b,\, a + \omega b)$,
-$\pi_{\mathrm{GL}}^{-1}(p, q) = (\omega^2 p + \omega q,\, \omega(p + q))$, and
-$\Phi_{\mathrm{GL}} := \Pi_{\mathrm{GL}} \circ \Phi$.
+For tile size $r\ge1$ and $D=4r$, use any internal transform
+$U_r\in O(r)$ in place of $H_r$. For $r=2^p$, choosing $U_r=H_r$
+gives the squared entry modulus $1/D^2$. Define
+\[
+ \pi_{\GL}(a,b)=(a+b,a+\omega b),\qquad
+ \pi_{\GL}^{-1}(p,q)=(\omega^2 p+\omega q,\omega(p+q)),\qquad
+ \Phi_{\GL}=\Pi_{\GL}\circ\Phi .
+\]
 \end{definition}
 
-\begin{proposition}[Transversals, $\omega$-self-adjointness, and Kronecker Gram factorization]
+Figure~\ref{fig:f4-gl-lesions} shows the two coordinate systems.
+The entries of the first grid are the inverse addresses
+$\pi_{\GL}^{-1}(p,q)$. The letters in the second mark cosets of the
+quadrant annihilator derived below.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  panel/.style={font=\small\sffamily\bfseries,text=atlasink},
+  axislabel/.style={font=\footnotesize,text=atlasink}]
+\node[panel] at (2.24,1.34) {(a) Physical tiles};
+\node[panel] at (10.21,1.34) {(b) Weyl slots};
+\begin{scope}[x=1.12cm,y=-1.12cm]
+\fill[atlasteal!14] (0,2) rectangle (4,3);
+\fill[atlasrust!11] (0,0) rectangle (2,2);
+\foreach \k in {0,...,4} {
+  \draw[black!38,line width=.4pt] (0,\k)--(4,\k) (\k,0)--(\k,4); }
+\foreach \i/\j/\a/\b in {
+0/0/0/0,0/1/2/2,0/2/3/3,0/3/1/1,
+1/0/3/2,1/1/1/0,1/2/0/1,1/3/2/3,
+2/0/1/3,2/1/3/1,2/2/2/0,2/3/0/2,
+3/0/2/1,3/1/0/3,3/2/1/2,3/3/3/0}
+  {\node at (\j+.5,\i+.5) {$(\a,\b)$};}
+\draw[atlasrust,line width=1.3pt] (0,0) rectangle (2,2);
+\draw[atlasteal,line width=1.15pt] (0,2.02) rectangle (4,2.98);
+\draw[atlasblue,densely dashed,line width=.9pt] (3.04,.04) rectangle (3.96,3.96);
+\foreach \i in {0,...,3} {
+  \node[axislabel] at (-.25,\i+.5) {$\i$};
+  \node[axislabel] at (\i+.5,-.28) {$\i$};}
+\node at (2,-.76) {$q$};
+\node at (-.64,2) {$p$};
+\end{scope}
+\begin{scope}[shift={(7.97,0)},x=1.12cm,y=-1.12cm]
+\foreach \i/\j/\num/\grp/\col in {
+0/0/0/A/atlasteal,0/1/1/A/atlasteal,0/2/2/C/atlasrust,0/3/3/C/atlasrust,
+1/0/4/B/atlasblue,1/1/5/B/atlasblue,1/2/6/D/black,1/3/7/D/black,
+2/0/8/C/atlasrust,2/1/9/C/atlasrust,2/2/10/A/atlasteal,2/3/11/A/atlasteal,
+3/0/12/D/black,3/1/13/D/black,3/2/14/B/atlasblue,3/3/15/B/atlasblue}
+ {
+  \fill[\col!13] (\j,\i) rectangle (\j+1,\i+1);
+  \node at (\j+.5,\i+.5) {$\num^{\mathsf{\grp}}$};}
+\foreach \k in {0,...,4} {
+  \draw[black!38,line width=.4pt] (0,\k)--(4,\k) (\k,0)--(\k,4); }
+\draw[atlasrust,line width=1.3pt] (0,0) rectangle (4,3);
+\draw[atlasblue,densely dashed,line width=1.05pt] (3.04,.04) rectangle (3.96,3.96);
+\foreach \i in {0,...,3} {
+  \node[axislabel] at (-.25,\i+.5) {$\i$};
+  \node[axislabel] at (\i+.5,-.28) {$\i$};}
+\node at (2,-.76) {$\beta$};
+\node at (-.64,2) {$\alpha$};
+\end{scope}
+\node[font=\footnotesize,align=center] at (2.24,-5.12)
+ {Entries are logical addresses $(a,b)$.\\The upper-left box fixes the two high bits.};
+\node[font=\footnotesize,align=center] at (10.21,-5.12)
+ {Solid outline: $S_{12}$. Dashed column: $(S^\star_{12})^c$.\\Letters identify the four cosets of $H_Q$.};
+\end{tikzpicture}
+\caption{Graeco-Latin tile geometry and the two twelve-slot prefixes.
+The marked physical row and column are transversals. The quadrant covers
+four logical rows and two logical columns. In the slot grid $S_{12}$
+contains cosets A and C in full. Omitting the dashed $\beta=3$ fiber
+leaves three slots in each coset and likewise in each strip coset.}
+\label{fig:f4-gl-lesions}
+\end{figure}
+\FloatBarrier
+
+\begin{proposition}[Transversals, adjoint slope and tile Gram matrix]
 \label{prop:gltrans}
-For $m = 4$ and $r \geq 1$:
+For every $r\ge1$ the interleaver has the following properties.
 \begin{enumerate}
-\item $\pi_{\mathrm{GL}}$ and $\pi_{\mathrm{GL}}^{-1}$ are mutual inverses on $\FFfour^2$.
-\item Every physical row strip $\{p = c\}$ and column strip $\{q = c\}$ hits each
-logical row $a \in \FFfour$ once and each logical column $b \in \FFfour$ once. Every
-physical $\FF$-quadrant $\{(p_{\mathrm{hi}}, q_{\mathrm{hi}}) = (u,v)\}$ hits each
-logical row $a$ \textbf{exactly once} and each logical column $b$ either $0$ or $2$ times.
-\item Under $\langle(x_0,x_1),(y_0,y_1)\rangle_2 = x_0 y_0 \oplus x_1 y_1$,
-$\omega(b_0,b_1) = (b_1, b_0 \oplus b_1)$ is \textbf{self-adjoint} ($\omega^\top = \omega
-\neq \omega^2$, while $(\omega^2)^\top = \omega^2$), so physical column strips
-$\{a = \omega b + c\}$ localize onto cosets $\{(\alpha, \omega\alpha + \gamma)\}$
-($\{0,6,11,13\}$ at $\gamma = 0$).
-\item For any $\Omega \subseteq \FFfour^2$ and $S \subseteq \{0,\dots,15\}$,
-$(\mathcal{R}_\Omega \Phi_{\mathrm{GL},S})^\top (\mathcal{R}_\Omega \Phi_{\mathrm{GL},S})
-= G_{\Omega,S} \otimes I_{r^2}$ with $G_{\Omega,S} = \frac{1}{16} M_{\Omega,S}$.
+\item The maps $\pi_{\GL}$ and $\pi_{\GL}^{-1}$ are mutual inverses.
+\item Each physical row or column meets each logical row $a$ and each
+logical column $b$ once. A physical quadrant fixing the two high bits
+of $(p,q)$ meets each logical row once and each logical column zero or
+two times.
+\item Multiplication by $\omega$ is self-adjoint in the binary dot
+product. Thus $\omega^\top=\omega\ne\omega^2$ and
+$(\omega^2)^\top=\omega^2$. The column-strip cosets are
+$\{(\alpha,\omega\alpha+\gamma)\}$, with labels $\{0,6,11,13\}$ for
+$\gamma=0$. The alternative slope $\omega^2$ gives $\{0,7,9,14\}$,
+on which a column-strip erasure has $M=12I_4$.
+\item For any surviving $\Omega\subseteq\FFfour^2$ and slots
+$S\subseteq\{0,\ldots,15\}$,
+\[
+ (\mathcal R_\Omega\Phi_{\GL,S})^\top(\mathcal R_\Omega\Phi_{\GL,S})
+   =G_{\Omega,S}\otimes I_{r^2},\qquad G_{\Omega,S}=\tfrac1{16}M_{\Omega,S},
+\]
+where $M$ is the surviving Gram of the sign-valued carriers.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1)--(2) $(p_1, q_1) = (a_1 \oplus b_1, a_1 \oplus b_0 \oplus b_1)$ is a bijection in
-$(b_0,b_1)$ for fixed $a$ (exact hit $1$) and fixes $(a_1, b_0) = (u\oplus b_1, u\oplus v)$
-for fixed $b$ ($0$ or $2$ hits). (3) $\langle(x_1,x_0\oplus x_1),(y_0,y_1)\rangle_2 =
-x_1 y_0 \oplus x_0 y_1 \oplus x_1 y_1 = \langle(x_0,x_1),(y_1,y_0\oplus y_1)\rangle_2$.
-(4) Follows from orthogonality of $U_r \otimes U_r$.
+Adding $p,q$ gives $\omega^2 b$, whence $b=\omega(p+q)$ and
+$a=p+b=\omega^2p+\omega q$. For a fixed $p$ or $q$, $b$ is free and
+$a$ is an affine bijection of $b$. In the basis $(1,\omega)$ the
+two high bits of the output are $(a_1+b_1,a_1+b_0+b_1)$. For fixed
+$a$ this pair determines $b$. For fixed $b$ and high bits $(u,v)$ it
+requires $b_0=u+v$ and $a_1=u+b_1$, leaving $a_0$ free. This proves
+the exact counts in (ii).
+
+Multiplication by $\omega$ sends $(b_0,b_1)$ to $(b_1,b_0+b_1)$,
+so its matrix is symmetric, as is its square. Theorem~\ref{thm:affinefwht}
+gives the asserted column syndrome. On the alternative slope it is
+$\omega\alpha+\omega^2\alpha=\alpha$, so the four active slots are
+singletons and $16G=12I_4$. Finally the restriction acts on whole tiles.
+Within every surviving tile the change of basis has matrix
+$U_r\otimes U_r$, whose Gram is the identity. The scalar factors of the
+remaining slot columns are $1/4$ times the signs, proving (iv).
 \end{proof}
 
-Alongside $\alpha$-first prefixes $S_{\mathrm{iso}} = \{0,4,8,12\}$, $S_6 = \{0,\dots,5\}$,
-$S_8 = \{0,\dots,7\}$, $S_{12} = \{0,\dots,11\}$, and $S_{16} = \{0,\dots,15\}$, at $q = 2$
-we have $e_2 = \omega = 2$ and $\omega^\top e_2 = \omega^2 = 3$, so $J_2 = \langle 2, 3\rangle
-= \FFfour$ and $H_Q = \{(0,0),(0,1),(2,2),(2,3)\} = \{0,1,10,11\}$. Visiting
-$\beta = 0, 1, 2, 3$ in natural $\beta$-first $J_2$-coset round-robin order
+Write $S_K=\{0,\ldots,K-1\}$ for the $\alpha$-first prefix (fixed $\alpha$,
+varying $\beta$). The $\beta$-first order gives the prefixes $S^\star_K$
+in the order
 \[
-  \big[0,4,8,12,\;\; 1,5,9,13,\;\; 2,6,10,14,\;\; 3,7,11,15\big]
+ 0,4,8,12,\quad 1,5,9,13,\quad 2,6,10,14,\quad 3,7,11,15 .
 \]
-defines the prefixes $S^\star_6 = \{0,4,8,12,1,5\}$, $S^\star_8 = \{0,4,8,12,1,5,9,13\}$,
-and $S^\star_{12} = \FFfour \times \{0,1,2\} = \{0,1,2,4,5,6,\allowbreak 8,9,10,12,13,14\}$
-(Table~\ref{tab:phase}).
+In particular $S^\star_4=S_{\iso}=\{0,4,8,12\}$,
+$S^\star_6=\{0,4,8,12,1,5\}$ and $S^\star_8=\{0,4,8,12,1,5,9,13\}$.
+The twelve-slot prefix is
+\[
+ S^\star_{12}=\FFfour\times\{0,1,2\}=\{0,1,2,4,5,6,8,9,10,12,13,14\}.
+\]
+Here $e_2=2=\omega$ and $\omega^\top e_2=3=\omega^2$, so
+$J_2=\langle2,3\rangle=\FFfour$. The quadrant annihilator is
+$H_Q=\{(0,0),(0,1),(2,2),(2,3)\}=\{0,1,10,11\}$.
 
-\begin{table}[ht]
+
+
+\subsection{Spectra of the twelve erasures}
+Let $\mathcal L_{12}$ consist of four whole rows, four whole columns
+and four aligned MSB quadrants. Each erasure $E$ removes four of the
+sixteen tiles. In Table~\ref{tab:phase} the surviving set is
+$\Omega=\FFfour^2\setminus E$. A code at $K=12$ attains the
+maximum-distance-separable (MDS) dimension bound for a specified
+four-tile loss when its surviving map is injective.
+
+\begin{table}[!htbp]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}lllll@{}}
+\caption{Four tiers of the interleaved atlas. Spectra are those of $M=16G$. A bracketed superscript denotes multiplicity. The two entries in the
+last column, when different, are for strips and quadrants, respectively.}
+\label{tab:phase}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clcllc@{}}
 \toprule
-Tier / Active Slots & Load & 8 Strips ($\frac{1}{16}\spec M$) & 4 Quadrants ($\frac{1}{16}\spec M$) & $\kappa$ \\
+Tier & Slots & Load & Eight strips & Four quadrants & $\kappa$\\
 \midrule
-Tier 1: $S_{\mathrm{iso}}$ ($K=4$) & $25\%$ & $\{(3/4)^4\}$ & $\{(3/4)^4\}$ & $1$ \\
-Tier 2b: $S_6$ / $S^\star_6$ ($K=6$) & $37.5\%$ & $\{(1/2)^2, (3/4)^2, 1^2\}$ & $\{(1/2)^3, 1^3\}$ / $\{(1/2)^2, (3/4)^2, 1^2\}$ & $\sqrt{2}$ \\
-Tier 2a: $S_8$ \& $S^\star_8$ ($K=8$) & $50\%$ & $\{(1/2)^4, 1^4\}$ & $\{(1/2)^4, 1^4\}$ & $\sqrt{2}$ \\
-Tier 3 ($\alpha$-first): $S_{12}$ ($K=12$) & $75\%$ & $\{(1/4)^4, 1^8\}$ (MDS) & $\{0^2, (1/2)^2, 1^8\}$ & $2$ / $\infty$ \\
-Tier $3^\star$ ($\beta$-first): $S^\star_{12}$ ($K=12$) & $75\%$ & $\{(1/4)^4, 1^8\}$ (MDS) & $\{(1/4)^4, 1^8\}$ (MDS) & $2$ / $2$ \\
-Tier 4: $S_{16}$ ($K=16$) & $100\%$ & intact $\{1^{16}\}$ & intact $\{1^{16}\}$ & $1$ (intact) \\
+1 & $S_{\iso}=S^\star_4$ & $25\%$ & $12^{[4]}$ & $12^{[4]}$ & $1$\\
+2b & $S_6$ & $37.5\%$ & $8^{[2]},12^{[2]},16^{[2]}$ & $8^{[3]},16^{[3]}$ & $\sqrt2$\\
+2b & $S^\star_6$ & $37.5\%$ & $8^{[2]},12^{[2]},16^{[2]}$ & $8^{[2]},12^{[2]},16^{[2]}$ & $\sqrt2$\\
+2a & $S_8,\ S^\star_8$ & $50\%$ & $8^{[4]},16^{[4]}$ & $8^{[4]},16^{[4]}$ & $\sqrt2$\\
+3 & $S_{12}$ & $75\%$ & $4^{[4]},16^{[8]}$ & $0^{[2]},8^{[2]},16^{[8]}$ & $2,\ \infty$\\
+3 & $S^\star_{12}$ & $75\%$ & $4^{[4]},16^{[8]}$ & $4^{[4]},16^{[8]}$ & $2$\\
+4 & $S_{16}$ & $100\%$ & \multicolumn{2}{c}{Intact array: $16^{[16]}$} & $1$\\
 \bottomrule
 \end{tabular}
-\caption{Exact four-tier spectral phase diagram across all 12 contiguous $25\%$ tile lesions.}
-\label{tab:phase}
 \end{table}
+\FloatBarrier
 
-\begin{theorem}[Four-tier lesion phase diagram and simultaneous all-12 MDS recovery]
+\begin{theorem}[Four-tier erasure spectra]
 \label{thm:f4phase}
-Let $\mathcal{L}_{12}$ denote the $12$ contiguous $25\%$ lesions on $\FFfour^2$ ($8$
-strips and $4$ quadrants).
+Let $r\ge1$ and let $\Omega$ be the complement of a lesion in
+$\mathcal L_{12}$, except where the intact array is specified.
 \begin{enumerate}
-\item \emph{(Uninterleaved rank collapse.)} Under raw $\Phi$, row-strip $0$ kills
-$(1,1,1,1)^\top$ on $S_{\mathrm{iso}}$ ($4r^2 \to 3r^2$), while column-strip $0$ kills
-$(1,1,1,1,0,0)^\top$ on $S_6$ ($6r^2 \to 5r^2$) and \textbf{both}
-$(1,1,1,1) \oplus 0_4$ and $0_4 \oplus (1,1,1,1)$ on $S_8$ (\textbf{$8r^2 \to 6r^2$}).
-\item \emph{(Tier 1 --- $K=4$.)} $M_{\Omega,S_{\mathrm{iso}}} = 12 I_4$ ($\kappa = 1$)
-for all $\Omega \in \mathcal{L}_{12}$.
-\item \emph{(Tier 2a --- $K=8$.)} Both $S_8$ and $S^\star_8$ satisfy
-$(M - 8I_8)(M - 16I_8) = 0$ and $\Tr(M) = 96$ ($\spec(G) = \{(1/2)^4, 1^4\}$,
-$\kappa = \sqrt{2}$) for all $\Omega \in \mathcal{L}_{12}$.
-\item \emph{(Tier 2b --- $K=6$.)} On $S_6$, $\spec(G) = \{(1/2)^2, (3/4)^2, 1^2\}$ on
-all 8 strips and $\{(1/2)^3, 1^3\}$ on all 4 quadrants; on \textbf{$S^\star_6$},
-$(M - 8I_6)(M - 12I_6)(M - 16I_6) = 0$, $\Tr = 72$, and $\|M\|_F^2 = 928$ give
-$\{(1/2)^2, (3/4)^2, 1^2\}$ ($\kappa = \sqrt{2}$) across \textbf{all 12 lesions}.
-\item \emph{(Tier 3 --- $K=12$, zero-slack MDS threshold.)} Because quadrants hit all $4$
-logical rows once but concentrate onto $2$ logical columns twice
-(Proposition~\ref{prop:gltrans}(2)), $\alpha$-first $S_{12}$ achieves $\spec(G) =
-\{(1/4)^4, 1^8\}$ ($\kappa = 2$) on all 8 strips but has $\spec(M) = \{0^2, 8^2, 16^8\}$
-($2r^2$ kernel on the full $H_Q$-cosets $\{0,1,10,11\}$ and $\{2,3,8,9\}$) on all 4
-quadrants. By contrast, on \textbf{$\beta$-first $S^\star_{12}$}, for \textbf{all 12
-lesions} $\Omega \in \mathcal{L}_{12}$,
+\item For the uninterleaved $\Phi$, erasing row zero annihilates
+$(1,1,1,1)^\top$ on $S_{\iso}$ and reduces the rank from $4r^2$ to
+$3r^2$. Erasing column zero annihilates $(1,1,1,1,0,0)^\top$ on $S_6$,
+reducing the rank from $6r^2$ to $5r^2$. On $S_8$ it annihilates
+$\one_4\oplus0_4$ and $0_4\oplus\one_4$, reducing $8r^2$ to $6r^2$.
+\item On $S_{\iso}$, interleaving gives $M=12I_4$ and $\kappa=1$ for
+every lesion in $\mathcal L_{12}$.
+\item On $S_8$ and $S^\star_8$,
+$(M-8I_8)(M-16I_8)=0$ and $\Tr M=96$. Thus
+$\spec G=\{(1/2)^{[4]},1^{[4]}\}$ and $\kappa=\sqrt2$.
+\item On $S_6$ the strip spectrum of $G$ is
+$\{(1/2)^{[2]},(3/4)^{[2]},1^{[2]}\}$ and the quadrant spectrum is
+$\{(1/2)^{[3]},1^{[3]}\}$. On $S^\star_6$ the three-point spectrum
+holds for all twelve lesions. In that case
+$(M-8I_6)(M-12I_6)(M-16I_6)=0$, $\Tr M=72$ and $\|M\|_F^2=928$.
+Both six-slot sets have worst-case condition number $\sqrt2$.
+\item On $S_{12}$ every strip gives $\spec G=\{(1/4)^{[4]},1^{[8]}\}$,
+with $\kappa=2$. Each quadrant gives
+$\spec M=\{0^{[2]},8^{[2]},16^{[8]}\}$, with nullity $2r^2$.
+On $S^\star_{12}=\FFfour\times\{0,1,2\}$ every lesion gives
 \[
-  (M_{\Omega,S^\star_{12}} - 4I_{12})(M_{\Omega,S^\star_{12}} - 16I_{12}) = 0
-  \quad\text{and}\quad \Tr(M_{\Omega,S^\star_{12}}) = 144,
+ (M-4I_{12})(M-16I_{12})=0,\qquad \Tr M=144,\qquad
+ \spec G=\{(1/4)^{[4]},1^{[8]}\}.
 \]
-forcing $\spec(G_{\Omega,S^\star_{12}}) = \{(1/4)^4, 1^8\}$, $\ker = \{0\}$, and
-\textbf{$\kappa = 2$ across all 8 strips and all 4 quadrants simultaneously}.
-\item \emph{(Tier 4 --- $K=16$.)} Intact $M_{\FFfour^2,S_{16}} = 16 I_{16}$ ($\kappa = 1$);
-any $e \geq 1$ erased synapses force $\dim\ker \geq e$.
+The nullspace is zero and $\kappa=2$ at the MDS dimension bound.
+\item The intact array on $S_{16}$ has $M=16I_{16}$ and $\kappa=1$.
+Erasure of $e\ge1$ scalar entries forces nullity at least $e$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-At $q=0$ on $S_8$, Theorem~\ref{thm:stripobs} annihilates $\{0\}\times\FFfour$ and
-$\{1\}\times\FFfour$ independently ($2$D kernel). Row strips have cosets $\alpha \oplus
-\beta = \gamma$, column strips have cosets $\omega\alpha \oplus \beta = \gamma$
-(Proposition~\ref{prop:gltrans}(3)), and quadrants have the four $H_Q$-cosets
-$\{0,1,10,11\}$, $\{4,5,14,15\}$, $\{8,9,2,3\}$, $\{12,13,6,7\}$. Since $S^\star_{12} =
-\FFfour \times \{0,1,2\}$ is the complement of the fourth $\beta$-fiber $\FFfour \times
-\{3\} = \{3,7,11,15\}$, which hits each row-strip coset, each column-strip coset, and
-each $H_Q$-coset in \textbf{exactly one} slot (Theorem~\ref{thm:betarr}(2)--(3)),
-$S^\star_{12}$ intersects every $4$-slot coset of every $\Omega \in \mathcal{L}_{12}$ in
-$s = 3$ slots, giving eigenvalues $\{16 - 3\cdot 4 = 4^{(1)}, 16^{(2)}\}$ per coset by
-Theorem~\ref{thm:affinefwht}(2), hence $\{4^4, 16^8\}$ and $\kappa = 2$ across all 12
-lesions.
+Each lesion partitions the slots into four cosets of size four.
+By Theorem~\ref{thm:affinefwht}, a coset of occupancy $s>0$ contributes
+one eigenvalue $16-4s$ of $M$ and $s-1$ copies of $16$. A translated
+lesion changes only the signs of the eigenvectors. Each full coset
+contributes one kernel dimension per tile coordinate.
+
+\begin{proofparts}
+\item The uninterleaved row partition fixes $\beta$ and the column
+partition fixes $\alpha$. The row partition has one full coset on
+$S_{\iso}$. The column partition has one on $S_6$ and two on $S_8$.
+At address zero the gauge signs are positive, giving the stated
+vectors by Theorem~\ref{thm:stripobs}. The Kronecker factor $I_{r^2}$
+gives the three exact ranks.
+
+\item For the interleaved strips the syndromes are $\alpha+\beta$ and
+$\omega\alpha+\beta$. Each fixed $\alpha$ or fixed $\beta$ visits the
+four values once. For the quadrants the slot cosets A, B, C, D of
+Figure~\ref{fig:f4-gl-lesions} are, in that order,
+\[
+ \{0,1,10,11\},\quad \{4,5,14,15\},\quad
+ \{8,9,2,3\},\quad \{12,13,6,7\}.
+\]
+Consequently $S_{\iso}$ has occupancies $(1,1,1,1)$ in all three
+partitions, giving $M=12I_4$.
+\item At $K=8$ both orders have occupancies $(2,2,2,2)$ in each partition.
+Each block contributes $8,16$. The resulting spectrum gives the
+quadratic identity and trace $4(8+16)=96$.
+\item At $K=6$ both orders have strip occupancies
+$(2,2,1,1)$ up to permutation. In the quadrant partition $S_6$ has
+$(2,2,2,0)$ and $S^\star_6$ has $(2,2,1,1)$ up to permutation.
+Inserting these occupancies into the block formula gives the spectra
+in (iii) and (iv). The polynomial identities follow by diagonalization,
+and summing eigenvalues or their squares gives the stated traces and
+$2(8^2+12^2+16^2)=928$.
+
+\item At $K=12$ the strip occupancies are $(3,3,3,3)$ for both orders.
+The full cosets A and C give $S_{12}$ quadrant occupancies
+$(4,2,4,2)$. The complement of $S^\star_{12}$ is the fiber
+$\{3,7,11,15\}$, a transversal in each of the three partitions.
+Thus $s=3$ everywhere on $S^\star_{12}$. Substitution gives (v),
+and the $12r^2$ surviving observations equal the number of unknowns.
+\item Apply Theorem~\ref{thm:muofi} to the intact square map.
+After $e$ scalar erasures its range has dimension at most $D^2-e$.\qedhere
+\end{proofparts}
 \end{proof}
 
-\begin{remark}[Exact combinatorial subset counts across $\binom{16}{K}$]
+\begin{remark}[Counts of admissible subsets]
 \label{rem:subsets}
-Across $\binom{16}{4} = 1820$ four-slot subsets, $1812/1820$ have full rank on all 8
-strips, $1816/1820$ on all 4 quadrants, and \textbf{$1808/1820$} across all 12 lesions
-simultaneously ($8 + 4 = 12$ distinct singular cosets). By Cosine--Sine complementation
-across $\binom{16}{12} = 1820$ twelve-slot subsets, $24/1820$ achieve MDS $\kappa = 2$
-across all 8 strips ($4! = 24$ Latin transversals), $256/1820 = 4^4$ achieve $\kappa = 2$
-across all 4 quadrants, and \textbf{exact $16/1820$} achieve simultaneous $\kappa = 2$
-MDS recovery across \textbf{all 12 lesions} (with $S^\star_{12}$ as canonical constructive
-member).
+Among the $\binom{16}{4}=1820$ four-slot sets, 1812 have full rank for
+all strips, 1816 for all quadrants, and 1808 for all twelve lesions.
+Indeed, a set of size four fails exactly when it is one of the eight
+strip cosets or four quadrant cosets, all distinct.
+
+For a twelve-slot set to have full rank its four-slot complement must
+meet every coset in the relevant partition once. This is the
+transversal form of cosine--sine complementation. There are
+$4!=24$ choices for the strips, $4^4=256$ for the quadrants, and
+$16$ for both, out of $\binom{16}{12}=1820$. To see the joint count,
+write the two strip syndromes as $(u,v)=(\alpha+\beta,\omega\alpha+\beta)$.
+These coordinates are bijective since $1+\omega\ne0$. A common strip
+transversal is a permutation between the four $u$ and four $v$ values.
+In these coordinates $H_Q$ is generated by $(0,1)$ and $(1,0)$,
+so the quadrant cosets fix the high bits of $u,v$. Each pair of
+$u$ values with a common high bit must go to different $v$ bands.
+There are two assignments per source band and two bijections within
+each target band, giving $2^4=16$. Every admissible twelve-slot set
+has $\kappa=2$ for the corresponding lesions.
 \end{remark}
 
-\section{Epistemic Dual-Rail Holography and the Idempotent-Floor Monoid}
+\FloatBarrier
+\section{Epistemic dual-rail holography}
 \label{sec:edroh}
 
-\begin{definition}[Epistemic Dual-Rail Hologram and budget-biased physical rails]
+The restricted decoder recovers a signed coefficient. To distinguish
+an admitted coefficient of value zero from a slot that has never been
+written, we retain a second coefficient for support. Figure~\ref{fig:edroh-phase}
+pairs the condition numbers of the readout with the geometry of these
+two coefficients. For the literal $\alpha$-first prefix
+$S_4=\{0,1,2,3\}$ the interleaved strip cosets are singletons and the
+quadrant occupancies are $(2,0,2,0)$. Hence the worst condition number
+is $\sqrt2$. Before interleaving this same set already contains a full
+column-strip coset, which stays full on every larger $S_K$.
+
+\begin{definition}[Epistemic dual-rail operator hologram]
 \label{def:edroh}
-An \emph{Epistemic Dual-Rail Hologram} is a pair $\mathbf{W} = (W^+, W^-) \in
-(\RR^{D \times D})^2$ with $W^\pm = W^{(s)} \pm W^{(d)}$ ($W^{(s)} \in \Fix(P)$,
-$W^{(d)} \in \Flip(P)$) and monotone swap $P(W^+, W^-) := (W^-, W^+)$. Admitting
-$P_k \in \RR^{r \times r}$ with floor $f \geq 0$ updates $W^{(d)} \leftarrow W^{(d)} +
-\mathcal{E}_k(P_k)$ and $W^{(s)} \leftarrow W^{(s)} + \mathcal{E}_k(|P_k| +
-f\mathbf{1}_r\mathbf{1}_r^\top)$. Because bipolar $\pm 1$ carriers $\tilde{\Gamma}_{\alpha,\beta}$
-oscillate in sign (with entry sum $\sum_{a,b}\tilde{\Gamma}_{\alpha,\beta}(a,b) =
-2^q(-1)^{\langle\alpha,\beta\rangle_2}$), nonnegativity holds directly on \textbf{decoded
-fiber rails} $w^\pm_k = \hat{\Sigma}_k \pm \hat{P}_k \geq 0$, and on \textbf{physical
-synaptic rails} via the common-mode baseline (since $|\Sigma_k \pm P_k| \leq 2\Sigma_k$
-and $|(\mathcal{E}_k(e_u e_v^\top))_{I,J}| = 1/D$)
-\[
-  W^\pm_{\mathrm{phys}} := \frac{2B}{D}\mathbf{1}_D\mathbf{1}_D^\top + W^\pm \geq 0
-  \qquad \left(\sum_k \|\Sigma_k\|_1 \leq B\right),
-\]
-whose uniform baseline cancels automatically in $W^+_{\mathrm{phys}} -
-W^-_{\mathrm{phys}} = 2W^{(d)}$ and is subtracted entrywise from surviving synapses prior
-to individual rail or lesion decoding.
+An \emph{epistemic dual-rail operator hologram} (EDROH) is a pair
+$(W^+,W^-)$ of real $D\times D$ matrices, with $W^\pm=W^{(s)}\pm W^{(d)}$.
+The swap $P(W^+,W^-)=(W^-,W^+)$ is monotone for the entrywise order.
+The pairs $(W^{(s)},W^{(s)})$ and $(W^{(d)},-W^{(d)})$ belong to
+$\Fix(P)$ and $\Flip(P)$, respectively. Their coordinates satisfy
+$2W^{(s)}=W^++W^-$ and $2W^{(d)}=W^+-W^-$.
+
+Admission of $P_k\in\RR^{r\times r}$ with floor $f\ge0$ adds
+$\Enc_k(P_k)$ to $W^{(d)}$ and
+$\Enc_k(|P_k|+f\one_r\one_r^\top)$ to $W^{(s)}$. Absolute values
+are entrywise. If the decoded support is $\hat\Sigma_k$ and the signed
+payload is $\hat P_k$, the decoded rails are
+$w_k^\pm=\Dec_k(W^\pm)=\hat\Sigma_k\pm\hat P_k\ge0$ on the intact array.
+The same inequality holds after exact erasure recovery.
 \end{definition}
 
-\begin{theorem}[EDROH epistemic and multi-write collision laws]
-\label{thm:edroh}
-\begin{enumerate}
-\item \emph{(Decoded fiber nonnegativity and zero-negation swap.)} For all $s, p \in \ZZ$,
-$(s+p) \pm (s-p) \in \{2s, 2p\}$, $|p| \leq s \implies s \pm p \geq 0$, and $P(s+p, s-p) =
-(s-p, s+p)$ maps $(2s, 2p) \mapsto (2s, -2p)$ with zero arithmetic negations
-($\mathrm{dec}(P) = 0$ \cite{rflip}).
-\item \emph{($T_0$ safety and $0_R$ separation.)} $\mathrm{UNK} = (0,0)$ decodes to
-$(0,0)$, whereas for $f > 0$, admitting $a \in \ZZ$ via $(|a|+f, a)$ yields nonnegative
-fiber rails, zero floor-adjusted defect, and $0_R = (f, f) \neq (0,0)$.
-\item \emph{(Exact multi-write $\mathrm{CON}$ defect identity.)} For \textbf{every} finite
-write sequence $\mathbf{a} = [a_1,\dots,a_m] \in \ZZ^m$ with $M_+(\mathbf{a}) =
-\sum_{a_i > 0} a_i$ and $M_-(\mathbf{a}) = \sum_{a_i < 0}(-a_i)$,
+The bipolar carriers have entry sum
+$\sum_{a,b}\tilde\Gamma_{\alpha,\beta}(a,b)=2^q(-1)^{\ddotb{\alpha}{\beta}}$
+by summing in $a$ first. Physical entries can therefore have either sign.
+For the flat internal transform let $\sum_k\|\Sigma_k\|_1\le B$,
+with the entrywise $\ell^1$ norm. Since $|\Sigma_k\pm P_k|\le2\Sigma_k$
+and each basis entry has modulus $1/D$,
+$|(W^\pm)_{IJ}|\le2B/D$ by the triangle inequality. Hence
 \[
-  \sum_{i=1}^m |a_i| - \left|\sum_{i=1}^m a_i\right|
-  = 2\min\!\big(M_+(\mathbf{a}),\, M_-(\mathbf{a})\big) \geq 0,
+ W^\pm_{\rm phys}=\frac{2B}{D}\one_D\one_D^\top+W^\pm\ge0,\qquad
+ W^+_{\rm phys}-W^-_{\rm phys}=2W^{(d)} .
 \]
-which is strictly positive iff $M_+(\mathbf{a}) > 0$ and $M_-(\mathbf{a}) > 0$ (catching
-silent cancellation $b = -a \neq 0$ with $\Delta(a,-a) = 2|a| \geq 2$).
+Subtracting the known baseline on the surviving entries before
+decoding either individual rail gives the same observations as the
+unbiased encoding.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  panel/.style={font=\small\sffamily\bfseries,text=atlasink},
+  ax/.style={-{Stealth[length=1.7mm]},atlasink,line width=.6pt},
+  cross/.style={atlasink,line width=.95pt}]
+\node[panel] at (2.92,4.92) {(a) Worst of twelve lesions};
+\node[panel] at (10.57,4.92) {(b) Support and signed coefficient};
+\begin{scope}
+\fill[black!5] (.36,3.54) rectangle (6.04,4.06);
+\node[anchor=east] at (.28,3.80) {$\infty$};
+\draw[ax] (.42,.18)--(.42,3.08) node[above] {$\kappa$};
+\draw[ax] (.42,.18)--(6.15,.18) node[right] {$K$};
+\foreach \yy/\lab in {.46/1,1.371/{\sqrt2},2.66/2}{
+  \draw[black!20] (.42,\yy)--(5.93,\yy);
+  \node[anchor=east] at (.34,\yy) {$\lab$};}
+\foreach \xx/\lab in {.85/4,2.05/6,3.25/8,5.65/12}{
+  \draw (.0+\xx,.18)--(\xx,.08);
+  \node[below,font=\footnotesize] at (\xx,.08) {$\lab$};
+  \draw[cross] (\xx-.068,3.80-.068)--(\xx+.068,3.80+.068)
+               (\xx-.068,3.80+.068)--(\xx+.068,3.80-.068);}
+\draw[atlasteal,line width=1.12pt] (.85,.46)--(2.05,1.371)--(3.25,1.371)--(5.65,2.66);
+\draw[atlasrust,densely dashed,line width=.9pt] (.85,1.371)--(3.25,1.371);
+\foreach \xx in {.85,2.05,3.25}{
+  \draw[atlasrust,line width=1pt] (\xx-.112,1.371-.112) rectangle (\xx+.112,1.371+.112);}
+\draw[atlasrust,line width=1pt] (5.65-.112,3.80-.112) rectangle (5.65+.112,3.80+.112);
+\foreach \xx/\yy in {.85/.46,2.05/1.371,3.25/1.371,5.65/2.66}
+  \fill[atlasteal] (\xx,\yy) circle[radius=1.8pt];
+\begin{scope}[yshift=-3mm]
+\draw[cross] (.46,-.48)--(.61,-.33) (.46,-.33)--(.61,-.48);
+\node[right,font=\footnotesize,inner sep=1pt] at (.70,-.40) {$\Phi$};
+\draw[atlasrust,line width=1pt] (1.48,-.49) rectangle (1.66,-.31);
+\node[right,font=\footnotesize,inner sep=1pt] at (1.76,-.40) {$\alpha$-first $\Phi_{\GL}$};
+\fill[atlasteal] (3.93,-.40) circle[radius=1.8pt];
+\node[right,font=\footnotesize,inner sep=1pt] at (4.08,-.40) {$\beta$-first $\Phi_{\GL}$};
+\end{scope}
+\end{scope}
+\begin{scope}[shift={(10.53,.17)}]
+\fill[atlasteal!11] (0,.78)--(-2.64,3.87)--(2.64,3.87)--cycle;
+\draw[atlasteal,line width=1.05pt] (-2.64,3.87)--(0,.78)--(2.64,3.87);
+\draw[ax] (-3.0,0)--(3.03,0) node[right] {$p$};
+\draw[ax] (0,-.18)--(0,4.03) node[above] {$s$};
+\node[fill=atlasteal!11,align=center,inner sep=.7pt] at (0,3.38) {Conflict\\$\Delta_f=2\min(M_+,M_-)>0$};
+\draw[{Stealth[length=1.55mm]}-{Stealth[length=1.55mm]},atlasblue,line width=.75pt]
+  (-.87,2.40)--(.87,2.40);
+\fill[atlasblue] (-.93,2.40) circle[radius=1.55pt] (.93,2.40) circle[radius=1.55pt];
+\node[fill=atlasteal!11,inner sep=1.4pt,font=\footnotesize] at (0,2.69) {wire swap $P$};
+\node[anchor=west,font=\footnotesize] at (1.33,1.66) {$s=|p|+f$};
+\fill[atlasink] (0,.78) circle[radius=2pt] (0,0) circle[radius=2pt];
+\node[anchor=east,font=\footnotesize] at (-.10,.79) {$0_R=(f,f)$};
+\node[anchor=east,font=\footnotesize] at (-.10,.20) {$\mathrm{UNK}=(0,0)$};
+\node[font=\footnotesize] at (0,-.86) {Rail coordinates $(w^+,w^-)=(s+p,s-p)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Condition numbers and dual-rail geometry. The upper strip of
+panel (a) records rank deficiency separately from finite values. The
+three curves use the literal prefixes, with $\Phi$ in $\alpha$-first
+order. At $K=4$, $S_{\iso}$ is the $\beta$-first prefix. Panel (b)
+uses the horizontal signed coordinate $p$ and vertical support $s$. The
+point labels give rail coordinates. Swap reflects the cone across $p=0$.}
+\label{fig:edroh-phase}
+\end{figure}
+
+\begin{theorem}[Epistemic readout and sign cancellation]
+\label{thm:edroh}
+The two scalar coefficients obey the following laws.
+\begin{enumerate}
+\item For $s,p\in\ZZ$, the sum and difference of $s+p,s-p$ are $2s,2p$.
+If $|p|\le s$ then $s\pm p\ge0$. Exchanging the wires takes
+$(2s,2p)$ to $(2s,-2p)$ without arithmetic negation
+($\mathrm{dec}(P)=0$ \cite{rflip}).
+\item $\mathrm{UNK}=(0,0)$ decodes to $(0,0)$. For $f>0$, admission of
+$a\in\ZZ$ with $(s,p)=(|a|+f,a)$ gives nonnegative rails and
+zero floor-adjusted defect. In particular the admitted zero has rail
+coordinates $0_R=(f,f)\ne(0,0)$, respecting the pointed-zero condition $T_0$.
+\item For any finite sequence $a_1,\ldots,a_m\in\ZZ$, let
+$M_+=\sum_{a_i>0} a_i$ and $M_-=\sum_{a_i<0}(-a_i)$. Its conflict defect is
+\[
+ \sum_{i=1}^m|a_i|-\left|\sum_{i=1}^m a_i\right|
+    =2\min(M_+,M_-)\ge0 .
+\]
+It is positive exactly when both signs occur. In particular
+$\Delta(a,-a)=2|a|\ge2$ for $a\ne0$, detecting exact sign cancellation.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Inductively $\sum|a_i| = M_+ + M_-$ and $\sum a_i = M_+ - M_-$ with $M_\pm \geq 0$, so
-$(M_+ + M_-) - |M_+ - M_-| = 2\min(M_+, M_-)$, which is $> 0$ iff both $M_\pm > 0$.
+Addition and subtraction of the two rail coordinates give the first
+two readouts. Swapping the coordinates preserves their sum and
+reverses their difference. Since $s\pm p\ge s-|p|$, the cone condition
+gives both inequalities in (i). At a single admission,
+$s-|p|-f=0$ and the smallest rail is $f$. For $a=0$ both rails
+are $f>0$, whereas the unoccupied pair has both rails zero. This
+proves (ii). For (iii) separate positive and negative summands. Then
+$\sum|a_i|=M_++M_-$ and $\sum a_i=M_+-M_-$. If $M_+\ge M_-$ the
+difference is $2M_-$, and otherwise it is $2M_+$. This also covers
+the empty sequence and gives the asserted positivity and cancellation laws.
 \end{proof}
 
-\begin{theorem}[Idempotent-floor multi-write summary monoid]
+Adding the supports of two independently admitted states counts their
+common floor twice. The following operation retains it once while
+adding the signed coordinates.
+
+\begin{theorem}[Idempotent-floor summary monoid]
 \label{thm:idemfloor}
-For any floor $f > 0$, define $(s_1, p_1) \star_f (s_2, p_2) := (s_1 + s_2 -
-f\mathbf{1}_{s_1 > 0 \wedge s_2 > 0},\, p_1 + p_2)$ and $\Delta_f(s,p) := s - |p| -
-f\mathbf{1}_{s > 0}$. Then $(0,0)$ is the two-sided identity, $\star_f$ is commutative on
-$\ZZ^2$ and associative on $\{u : u_1 = 0 \vee u_1 \geq f\}$, $(f,0) \star_f (f,0) = (f,0)
-\neq (0,0)$ with $\Delta_f(f,0) = 0$, and $\Delta_f(M_+ + M_- + f, M_+ - M_-) =
-2\min(M_+, M_-)$ for all $M_+, M_- \geq 0$.
+Fix a positive integer floor $f$. For pairs in $\ZZ^2$ define
+\[
+\begin{aligned}
+ (s_1,p_1)\star_f(s_2,p_2)&=(s_1+s_2-f\one_{s_1>0\,\wedge\,s_2>0},p_1+p_2),\\
+ \Delta_f(s,p)&=s-|p|-f\one_{s>0}.
+\end{aligned}
+\]
+The operation is commutative with two-sided identity $(0,0)$ and is
+associative on the set $s=0$ or $s\ge f$. The admitted zero satisfies
+$(f,0)\star_f(f,0)=(f,0)\ne(0,0)$ and $\Delta_f(f,0)=0$.
+For $M_+,M_-\ge0$ the activated support and polarity give
+\[
+ \Delta_f(M_++M_-+f,M_+-M_-)=2\min(M_+,M_-).
+\]
 \end{theorem}
 
 \begin{proof}
-When $u_1, v_1 \geq f > 0$, $u_1 + v_1 - f \geq f > 0$, so merging three active states
-subtracts $2f$ in either association; active states satisfy $M_+ + M_- + f \geq f > 0$,
-reducing $\Delta_f$ to $(M_+ + M_-) - |M_+ - M_-| = 2\min(M_+, M_-)$.
+Symmetry of the formula gives commutativity. With a zero pair its
+subtraction term vanishes, giving the identity law. On admissible
+supports write $s=u+f\epsilon$, $\epsilon=\one_{s>0}$. Here $u\ge0$,
+and $\epsilon=0$ implies $u=0$. The product sends
+$(u_1,\epsilon_1),(u_2,\epsilon_2)$ to
+$(u_1+u_2,\max(\epsilon_1,\epsilon_2))$, since
+$\epsilon_1+\epsilon_2-\epsilon_1\epsilon_2=\max(\epsilon_1,\epsilon_2)$.
+Closure and associativity follow from those of addition and maximum,
+with the signed coordinates added independently. Substitution of
+$(f,0)$ gives idempotence and zero defect. The active support carries
+exactly one floor, and its removal reduces the final identity to
+Theorem~\ref{thm:edroh}(iii).
 \end{proof}
 
-\section{Scope, and Companion Dynamic Sequel}
+For an activated summary with a single retained floor, the admissible
+cone is $s\ge |p|+f$. Its boundary has $\Delta_f=0$ and its interior
+has $\Delta_f>0$. The inactive state is the separate point $(0,0)$.
+Reflection $p\mapsto-p$ preserves both the floor and the defect.
+The same algebraic proof applies to real summaries and real $f>0$.
+
+\section{Scope and the dynamic sequel}
 \label{sec:scope}
 
-\begin{itemize}
-\item \textbf{Compatibility with Release \#10.} \cite[Theorem~7.1]{sibling} remains
-intact (Remark~\ref{rem:compat}).
-\item \textbf{Strict DoF conservation.} Lossless superposition respects $M \leq D^2$
-(Theorem~\ref{thm:muofi}(3)); $25\%$-lesion recovery requires $K \leq 12$ slots (achieved
-across \textbf{all 12 lesions} on $S^\star_{12}$, Theorem~\ref{thm:f4phase}(5)).
-\item \textbf{Dynamic execution and circuit identification.} Unpacking-free native
-execution of Clifford and non-Clifford phase-polynomial words, optimal $Q = m(q + D_t)$
-deep boundary identification via Reed--Muller peeling, and the single-Hadamard mixing
-dichotomy are proved and mechanized in companion sequel \#16 \cite{weylchart}.
-\end{itemize}
+The operator construction resolves the degree-two question posed by
+the sign-twisted tower. Its input is a factor set for a central extension
+of $V_4$. The degree-one comparison in Yang's scoped no-go theorem
+has different input data and still obeys its six axioms
+\cite[Theorem~7.1]{sibling}. In particular a nonzero obstruction on
+$d_m$ can coexist with a zero obstruction on every persistent $e_m$.
 
-\section{Mechanization and Verification}
+The intact atlas uses $4^q r^2=D^2$ scalar coordinates. A pair of
+dual-rail matrices uses $2D^2$ physical scalars and records support
+as well as signed payload. After an erasure the number of surviving
+observations bounds the recoverable dimension. For the four-by-four
+array this count changes from $16r^2$ to $12r^2$ under a four-tile loss.
+The prefix $S^\star_{12}$ attains the bound for the twelve specified
+shapes. For other affine erasures Theorem~\ref{thm:affinefwht}
+gives the test on their own annihilator cosets. Arbitrary nonaffine
+erasures and perturbations outside this observation model require
+separate analysis.
+
+A static decoder assumes that both the synthesis basis and the active
+slots are known. Companion Release~16~\cite{weylchart} studies chart-native
+execution of Clifford and non-Clifford phase-polynomial words and the
+identification of unknown gates from terminal observations. For a library
+of $m$ gates on $q$ bits, full rank of the word-incidence matrix permits
+Reed--Muller degree peeling with optimal binary query count
+$Q=m(q+D_t)$, where $D_t=\sum_{\ell=0}^{\min(t,q)}\binom q\ell$.
+Here $m$ counts library elements. The sequel also treats the
+single-Hadamard mixing dichotomy. These results use the Weyl chart
+for time-ordered products, extending the static basis studied here.
+
+\section{Mechanization and verification}
 \label{sec:mech}
 
-\noindent\textbf{Lean 4 (\texttt{lean/wcatlas/}).} Toolchain pinned to
-\texttt{leanprover/lean4:v4.35.0}; core Lean~4 only (no mathlib, no \texttt{sorry}, no
-\texttt{native\_decide}, no \texttt{axiom} declarations, no \texttt{Classical.choice}).
-Across five modules, \texttt{WCAtlas} proves \textbf{112 theorems}: \textbf{43
-axiom-free}, \textbf{21 within \texttt{[propext]}}, and \textbf{48 within
-\texttt{[propext, Quot.sound]}} (\texttt{axcheck.log}):
-\begin{itemize}
-\item \texttt{WCAtlas.CohomologyXY} (18 theorems) --- bar-complex completeness and
-polarization, $8$-class central-extension partition, and symbolic all-$m$ $H^1$
-completeness, exponent-$2$ laws, coordinate uniqueness, and Theorem~\ref{thm:allm};
-\item \texttt{WCAtlas.SubstrateBridge} (14 theorems) --- projector lattice, multiplicative
-$D_8$ barrier, Walsh dictionary, axiom-free \texttt{signedEquivariance}, $D_8$ factor set,
-and $\Mat_2(\ZZ)$ completeness;
-\item \texttt{WCAtlas.AllQWeylClifford} (49 theorems) --- symbolic all-$q$ MUOFI, strip
-obstruction, affine coset FWHT block recovery (Theorem~\ref{thm:affinefwht}), and
-simultaneous all-$q$ $\beta$-first $J$-coset optimality (Theorem~\ref{thm:betarr});
-\item \texttt{WCAtlas.GraecoLatinF4} (19 theorems) --- $\FFfour$ field, exact quadrant row
-hit $= 1$, $\omega^\top = \omega$, $S_8$ $2$D raw kernel, $\alpha/\beta$ asymmetry, and
-all-12 lesion laws culminating in \texttt{gl\_\allowbreak tier3\_\allowbreak
-beta12\_\allowbreak mds\_\allowbreak all12};
-\item \texttt{WCAtlas.EpistemicDualRail} (12 theorems) --- symbolic \texttt{Int} proofs of
-Theorems~\ref{thm:edroh}--\ref{thm:idemfloor}.
-\end{itemize}
+\subsection{The Lean development}
+The five modules of \texttt{WCAtlas} use core Lean~4 with toolchain
+\texttt{leanprover/lean4:v4.35.0}. Table~\ref{tab:lean} records the
+kernel audit of all 112 public theorem declarations. Of these, 43 are
+axiom-free, 21 use only \texttt{[propext]}, and 48 use exactly
+\texttt{[propext, Quot.sound]}. The project imports no mathlib and uses
+no \texttt{sorry}, \texttt{native\_decide}, custom \texttt{axiom}
+declarations or \texttt{Classical.choice}. The per-declaration output
+of \texttt{\#print axioms} is recorded in \texttt{lean/wcatlas/axcheck.log}.
 
-\noindent\textbf{Exact replays (\texttt{verification/}).} Three stdlib-only Python scripts
-(frozen \texttt{*\_{}RESULTS.out}, ALL PASS):
-\begin{itemize}
-\item \texttt{replay\_\allowbreak cohomology\_\allowbreak substrate.py} --- $2^{16}$ bar
-complex, all-$m$ $Z^1$ uniqueness, \texttt{signed\allowbreak Equivariance}, and
-$\Mat_2(\ZZ)$ completeness;
-\item \texttt{replay\_\allowbreak allq\_\allowbreak muofi\_\allowbreak gl.py} ---
-$q=1..6$ MUOFI and $\beta$-first $\pi_{\mathrm{GL},q}$, $60$ affine FWHT erasures,
-$S^\star_{12}$ all-12 $\kappa = 2$, and $1808/1820$ \& $16/1820$ counts;
-\item \texttt{replay\_\allowbreak edroh\_\allowbreak dual\_\allowbreak rail.py} ---
-$3{,}906$ multi-write histories, idempotent-floor monoid, $W^\pm_{\mathrm{phys}} \geq 0$,
-and $0$-bit erasure recovery.
-\end{itemize}
+\begin{table}[!htbp]
+\centering
+\caption{Kernel audit by module in the \texttt{WCAtlas} namespace.
+P denotes \texttt{propext}, and Q denotes \texttt{Quot.sound}.
+The three dependency columns are disjoint.}
+\label{tab:lean}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrL{4.4cm}@{}}
+\toprule
+Module & Total & None & P & P, Q & Formalized identities\\
+\midrule
+\texttt{WCAtlas.CohomologyXY} & 18 & 10 & 0 & 8 & Bar invariants, extension classes, twisted coordinates\\
+\texttt{WCAtlas.SubstrateBridge} & 14 & 12 & 0 & 2 & Projectors, signed equivariance, matrix reconstruction\\
+\texttt{WCAtlas.AllQWeylClifford} & 49 & 21 & 4 & 24 & Tensor powers, affine Gram blocks, prefix transversals\\
+\texttt{WCAtlas.GraecoLatinF4} & 19 & 0 & 17 & 2 & Quadrant incidence, adjoint slope, integer spectra\\
+\texttt{WCAtlas.EpistemicDualRail} & 12 & 0 & 0 & 12 & Integer rails, conflict defect, floor operation\\
+\midrule
+Total & 112 & 43 & 21 & 48 & \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Authorship and Provenance}
+For example, \texttt{signedEquivariance} proves the character correction
+without axioms. The affine development proves the signed block identity,
+the exact recovery equation and the full-coset kernel vector.
+The real singular-value ratios in Section~\ref{sec:allq} follow from
+the block eigenvalues in the manuscript. In the four-by-four case the
+field module checks integer Gram identities for the specified masks.
+
+\subsection{Independent exact-arithmetic replays}
+Three standalone Python scripts use standard-library integers and
+\texttt{fractions.Fraction}. Each has a corresponding frozen
+\texttt{*\_RESULTS.out} file in \texttt{verification/}.
+Table~\ref{tab:replay} reports the parameter ranges for the separate
+calculations. The second suite spans $q\in\{1,\dots,6\}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Independent replay suites. The finite parameter ranges below
+are the domains of the computations. The general proofs appear in
+Sections~\ref{sec:cohom}--\ref{sec:edroh}.}
+\label{tab:replay}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lL{8.1cm}@{}}
+\toprule
+Script & Exact computations\\
+\midrule
+\texttt{\detokenize{replay_cohomology_substrate.py}} & All $2^{16}$ bar cochains, connecting residues for $1\le m\le8$, cocycle coordinates for $1\le m\le5$, signed equivariance and reconstruction on all 81 ternary $2\times2$ matrices.\\
+\addlinespace[3pt]
+\texttt{\detokenize{replay_allq_muofi_gl.py}} & Group and frame tests for $1\le q\le4$, strip interleaving for $2\le q\le4$, 60 affine erasures for $2\le q\le5$, and prefix balance for $2\le q\le6$. At $q=2$, exact characteristic polynomials and exhaustive subset counts.\\
+\addlinespace[3pt]
+\texttt{\detokenize{replay_edroh_dual_rail.py}} & Scalar laws on $[-15,15]^2$, 3,906 write histories, and rational recovery of eight $2\times2$ payloads on a pair of $8\times8$ arrays, including a resolved zero, eight unoccupied slots, a column-strip erasure and all 64 biased entries per rail.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{fact}[Finite replay outputs]
+The three scripts reproduce their frozen outputs, each ending in
+\texttt{VERDICT: ALL PASS}. The second uses the Faddeev--LeVerrier
+recurrence for characteristic polynomials and obtains 1808 simultaneous
+full-rank four-slot subsets and 16 simultaneous MDS twelve-slot subsets.
+The third recovers the rational payloads with zero arithmetic error.
+\end{fact}
+
+\FloatBarrier
+\section{Authorship and provenance}
 \label{sec:prov}
 
-This release is an AI-collaborative sequel to \cite{sibling} within Won Chul Yang's
-Dual-Rail Carrier Program. The foundational carrier lattice, $T_0$ pointed-zero
-discipline, negation-cost filtration, socle-differential carry, receptor trichotomy,
-and twisted-tower class $\delta_m(d_m) = xy$ are the author's published results
-\cite{cohprice,paper1,paper2,coatom,crown,degthree,socle,sibling,rflip,gammatower};
-the Weyl--Clifford substrate bridge, $\chi_\sigma$-corrected Walsh equivariance, all-$q$
-affine coset FWHT recovery, $\beta$-first $J$-coset Graeco-Latin lesion theory, EDROH
-synthesis, core-only Lean~4 library \texttt{WCAtlas}, exact replay scripts, and
-manuscript were developed collaboratively with AI assistance, with the Lean~4 kernel
-(\texttt{v4.35.0}, \texttt{[propext, Quot.sound]}) as the acceptance gate. Corrections
-are invited.
+Won Chul Yang developed the carrier lattice, pointed-zero framework,
+negation-cost filtration, socle differential, receptor trichotomy
+and the twisted-tower class used as the starting point of this paper
+\cite{cohprice,paper1,paper2,coatom,crown,degthree,socle,sibling,rflip,gammatower}.
+The Weyl--Clifford realization, signed Walsh equivariance, affine
+erasure decoder, Graeco-Latin prefix theory and dual-rail synthesis
+were developed with AI assistance, as were the manuscript, the
+\texttt{WCAtlas} library and the exact-arithmetic replays. The Lean
+kernel checks the formal declarations in Table~\ref{tab:lean}.
+Correspondence concerning the mathematics and artifacts may be
+addressed to the author at \href{mailto:wcy0969@gmail.com}{\texttt{wcy0969@gmail.com}}.
 
 \begin{thebibliography}{99}
+\small
 \raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
 
 \bibitem{haruna}
 J.~Haruna,
-\emph{Homological origin of transversal implementability of logical diagonal gates in
+\textit{Homological origin of the transversal implementability of logical diagonal gates in
 quantum CSS codes},
-arXiv:2602.14499 (v2, 2026).
-\url{https://arxiv.org/abs/2602.14499}
+Prog. Theor. Exp. Phys. (2026), 083A03.
+\href{https://arxiv.org/abs/2602.14499v2}{arXiv:2602.14499 (v2)}.
+\href{https://doi.org/10.1093/ptep/ptag133}{10.1093/ptep/ptag133}.
 
 \bibitem{cohprice}
 W.~C.~Yang,
-\emph{The Cohomological Price of NOT}, 2026.
-GitHub: \url{https://github.com/ycmath/cohomological-price-of-not},
-doi:\href{https://doi.org/10.5281/zenodo.21774597}{10.5281/zenodo.21774597}.
+\textit{The Cohomological Price of NOT}, 2026.
+\href{https://doi.org/10.5281/zenodo.21774597}{10.5281/zenodo.21774597}. \url{https://github.com/ycmath/cohomological-price-of-not}.
 
 \bibitem{paper1}
 W.~C.~Yang,
-\emph{Finite-Energy Epistemic Logic with Conservative Pointed Extension and Negation
+\textit{Finite-Energy Epistemic Logic with Conservative Pointed Extension and Negation
 Geometry}, 2026.
-GitHub: \url{https://github.com/ycmath/finite-energy-epistemic-logic},
-doi:\href{https://doi.org/10.5281/zenodo.21800031}{10.5281/zenodo.21800031}.
+\href{https://doi.org/10.5281/zenodo.21800031}{10.5281/zenodo.21800031}. \url{https://github.com/ycmath/finite-energy-epistemic-logic}.
 
 \bibitem{paper2}
 W.~C.~Yang,
-\emph{The Price of NOT on D4}, 2026.
-GitHub: \url{https://github.com/ycmath/price-of-not-on-d4},
-doi:\href{https://doi.org/10.5281/zenodo.21800033}{10.5281/zenodo.21800033}.
+\textit{The Price of NOT on D4}, 2026.
+\href{https://doi.org/10.5281/zenodo.21800033}{10.5281/zenodo.21800033}. \url{https://github.com/ycmath/price-of-not-on-d4}.
 
 \bibitem{coatom}
 W.~C.~Yang,
-\emph{$T_0$ Is a Maximal Clone on the Three-Element Domain: A Self-Contained,
+\textit{$T_0$ Is a Maximal Clone on the Three-Element Domain: A Self-Contained,
 Machine-Verified S\l{}upecki-Style Argument}, 2026.
-GitHub: \url{https://github.com/ycmath/t0-coatom-ternary},
-doi:\href{https://doi.org/10.5281/zenodo.21866478}{10.5281/zenodo.21866478}.
+\href{https://doi.org/10.5281/zenodo.21866478}{10.5281/zenodo.21866478}. \url{https://github.com/ycmath/t0-coatom-ternary}.
 
 \bibitem{crown}
 W.~C.~Yang,
-\emph{The Resolved-Face Crown of the Dual-Rail Carrier: Self-Dual Completeness, the
+\textit{The Resolved-Face Crown of the Dual-Rail Carrier: Self-Dual Completeness, the
 Exact Count, and One-Constant Completion}, 2026.
-GitHub: \url{https://github.com/ycmath/dual-rail-crown},
-doi:\href{https://doi.org/10.5281/zenodo.21866741}{10.5281/zenodo.21866741}.
+\href{https://doi.org/10.5281/zenodo.21866741}{10.5281/zenodo.21866741}. \url{https://github.com/ycmath/dual-rail-crown}.
 
 \bibitem{adem}
 A.~Adem and R.~J.~Milgram,
-\emph{Cohomology of Finite Groups}, 2nd ed.,
+\textit{Cohomology of Finite Groups}, 2nd ed.,
 Grundlehren Math.\ Wiss.\ 309, Springer, 2004.
-doi:\href{https://doi.org/10.1007/978-3-662-06280-7}{10.1007/978-3-662-06280-7}.
+\href{https://doi.org/10.1007/978-3-662-06280-7}{10.1007/978-3-662-06280-7}.
 
 \bibitem{degthree}
 W.~C.~Yang,
-\emph{No Genuine Degree-Three De Morgan Cohomology of the Dual-Rail Carrier, in Either
+\textit{No Genuine Degree-Three De Morgan Cohomology of the Dual-Rail Carrier, in Either
 Characteristic}, 2026.
-GitHub: \url{https://github.com/ycmath/demorgan-degree-three-no-go},
-doi:\href{https://doi.org/10.5281/zenodo.21868927}{10.5281/zenodo.21868927}.
+\href{https://doi.org/10.5281/zenodo.21868927}{10.5281/zenodo.21868927}. \url{https://github.com/ycmath/demorgan-degree-three-no-go}.
 
 \bibitem{socle}
 W.~C.~Yang,
-\emph{Carry and Associator Decouple by Bidegree: the Socle Differential of the
+\textit{Carry and Associator Decouple by Bidegree: the Socle Differential of the
 Dual-Rail Carrier}, 2026.
-GitHub: \url{https://github.com/ycmath/carry-bidegree-decoupling},
-doi:\href{https://doi.org/10.5281/zenodo.21869439}{10.5281/zenodo.21869439}.
+\href{https://doi.org/10.5281/zenodo.21869439}{10.5281/zenodo.21869439}. \url{https://github.com/ycmath/carry-bidegree-decoupling}.
 
 \bibitem{sibling}
 W.~C.~Yang,
-\emph{The Dual-Rail Carry and the Bockstein Obstructions of CSS Codes Are Distinct
+\textit{The Dual-Rail Carry and the Bockstein Obstructions of CSS Codes Are Distinct
 Siblings: a Scoped No-Go}, 2026.
-GitHub: \url{https://github.com/ycmath/carry-qec-distinct-siblings},
-doi:\href{https://doi.org/10.5281/zenodo.21869871}{10.5281/zenodo.21869871}.
+\href{https://doi.org/10.5281/zenodo.21869871}{10.5281/zenodo.21869871}. \url{https://github.com/ycmath/carry-qec-distinct-siblings}.
 
 \bibitem{rflip}
 W.~C.~Yang,
-\emph{The Carrier R-Flip: One Degree-One, 2-Primary Obstruction with Three Faces},
+\textit{The Carrier R-Flip: One Degree-One, 2-Primary Obstruction with Three Faces},
 2026.
-GitHub: \url{https://github.com/ycmath/carrier-r-flip},
-doi:\href{https://doi.org/10.5281/zenodo.21870654}{10.5281/zenodo.21870654}.
+\href{https://doi.org/10.5281/zenodo.21870654}{10.5281/zenodo.21870654}. \url{https://github.com/ycmath/carrier-r-flip}.
 
 \bibitem{gammatower}
 W.~C.~Yang,
-\emph{The Carrier's Internal 2-Adic Tower Is Split-Positive: Levelwise Obstruction
+\textit{The Carrier's Internal 2-Adic Tower Is Split-Positive: Levelwise Obstruction
 Values Without a Persistent Class}, 2026.
-GitHub: \url{https://github.com/ycmath/gamma-tower-split-positive},
-doi:\href{https://doi.org/10.5281/zenodo.21871946}{10.5281/zenodo.21871946}.
+\href{https://doi.org/10.5281/zenodo.21871946}{10.5281/zenodo.21871946}. \url{https://github.com/ycmath/gamma-tower-split-positive}.
 
 \bibitem{belnap}
 N.~D.~Belnap,
-\emph{A useful four-valued logic},
-in: J.~M.~Dunn and G.~Epstein (eds.), \emph{Modern Uses of Multiple-Valued Logic},
+\textit{A useful four-valued logic},
+in J.~M.~Dunn and G.~Epstein (eds.), \textit{Modern Uses of Multiple-Valued Logic},
 Reidel, 1977, pp.~5--37.
-doi:\href{https://doi.org/10.1007/978-94-010-1161-7_2}{10.1007/978-94-010-1161-7\_2}.
+\href{https://doi.org/10.1007/978-94-010-1161-7_2}{10.1007/978-94-010-1161-7\_2}.
 
 \bibitem{welch}
 L.~R.~Welch,
-\emph{Lower bounds on the maximum cross correlation of signals},
-IEEE Trans.\ Inform.\ Theory \textbf{20} (1974), 397--399.
-doi:\href{https://doi.org/10.1109/TIT.1974.1055219}{10.1109/TIT.1974.1055219}.
+\textit{Lower bounds on the maximum cross correlation of signals},
+IEEE Trans.\ Inform.\ Theory 20 (1974), 397--399.
+\href{https://doi.org/10.1109/TIT.1974.1055219}{10.1109/TIT.1974.1055219}.
 
 \bibitem{plate}
 T.~A.~Plate,
-\emph{Holographic reduced representations},
-IEEE Trans.\ Neural Networks \textbf{6} (1995), 623--641.
-doi:\href{https://doi.org/10.1109/72.377968}{10.1109/72.377968}.
+\textit{Holographic reduced representations},
+IEEE Trans.\ Neural Networks 6 (1995), 623--641.
+\href{https://doi.org/10.1109/72.377968}{10.1109/72.377968}.
 
 \bibitem{crss}
 A.~R.~Calderbank, E.~M.~Rains, P.~W.~Shor, and N.~J.~A.~Sloane,
-\emph{Quantum error correction via codes over $\mathrm{GF}(4)$},
-IEEE Trans.\ Inform.\ Theory \textbf{44} (1998), 1369--1387.
-doi:\href{https://doi.org/10.1109/18.681315}{10.1109/18.681315}.
+\textit{Quantum error correction via codes over $\mathrm{GF}(4)$},
+IEEE Trans.\ Inform.\ Theory 44 (1998), 1369--1387.
+\href{https://doi.org/10.1109/18.681315}{10.1109/18.681315}.
 
 \bibitem{brown}
 K.~S.~Brown,
-\emph{Cohomology of Groups},
+\textit{Cohomology of Groups},
 Grad.\ Texts in Math.\ 87, Springer, 1982.
-doi:\href{https://doi.org/10.1007/978-1-4684-9327-6}{10.1007/978-1-4684-9327-6}.
+\href{https://doi.org/10.1007/978-1-4684-9327-6}{10.1007/978-1-4684-9327-6}.
 
 \bibitem{weylchart}
 W.~C.~Yang,
-\emph{Native Phase-Polynomial Execution, Optimal Deep Boundary Identification, and the
+\textit{Native Phase-Polynomial Execution, Optimal Deep Boundary Identification, and the
 Single-Hadamard Mixing Dichotomy on the Flat Weyl Operator Chart},
-Dual-Rail Carrier Program Companion \#16, 2026.
-GitHub: \url{https://github.com/ycmath/weyl-chart-boundary-identification},
-doi:\href{https://doi.org/10.5281/zenodo.24722581}{10.5281/zenodo.24722581}.
+Dual-Rail Carrier Program Companion Release~16, 2026.
+\href{https://doi.org/10.5281/zenodo.24722581}{10.5281/zenodo.24722581}. \url{https://github.com/ycmath/weyl-chart-boundary-identification}.
 
 \end{thebibliography}
 
 \medskip
-\noindent Series hub: \url{https://github.com/ycmath/dual-rail-carrier-program}
+\noindent Series hub. \url{https://github.com/ycmath/dual-rail-carrier-program}
 
 \end{document}
